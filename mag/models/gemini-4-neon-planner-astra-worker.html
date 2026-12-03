@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제미나이 4 네온 갈아타기: 계획은 네온, 구현은 아스트라가 맞을까 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="제미나이 4 네온을 계획 담당, 아스트라를 구현 워커로 쓰는 조합을 점검한다. 요금제 한도, 환각 수치, 글쓰기·프론트엔드 평가, 클로드 검수 역할까지 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/gemini-4-neon-planner-astra-worker.html">
+<meta property="og:title" content="제미나이 4 네온 갈아타기: 계획은 네온, 구현은 아스트라가 맞을까">
+<meta property="og:description" content="제미나이 4 네온을 계획 담당, 아스트라를 구현 워커로 쓰는 조합을 점검한다. 요금제 한도, 환각 수치, 글쓰기·프론트엔드 평가, 클로드 검수 역할까지 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/gemini-4-neon-planner-astra-worker.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "제미나이 4 네온 갈아타기: 계획은 네온, 구현은 아스트라가 맞을까", "description": "제미나이 4 네온을 계획 담당, 아스트라를 구현 워커로 쓰는 조합을 점검한다. 요금제 한도, 환각 수치, 글쓰기·프론트엔드 평가, 클로드 검수 역할까지 정리했다.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/gemini-4-neon-planner-astra-worker.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "제미나이 4 네온, Gemini 4 Neon, GPT-6.2 아스트라, Antigravity Orchestrator, AI 코딩 에이전트, Google AI Pro 학생, 모델 역할 분담", "image": "https://chat.axwith.com/mag/hero/gemini-4-neon-planner-astra-worker.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "제미나이 4 네온은 무료로 쓸 수 있나?", "acceptedAnswer": {"@type": "Answer", "text": "무료 사용자에게는 열려 있지 않다. Gemini 앱에서는 Google AI Pro와 Ultra 구독자가 쓰고, API는 유료 티어에서 gemini-4-neon으로 호출한다. 미국 대학생은 12월 31일까지 신청하면 AI Pro를 12개월 무료로 받는다."}}, {"@type": "Question", "name": "네온으로 계획하고 아스트라로 구현하는 조합이 공식 지원되나?", "acceptedAnswer": {"@type": "Answer", "text": "Antigravity Orchestrator는 네온 플래너에 Hydrogen이나 Claude Sonnet 5.5 실행자를 붙이는 구조이고 실행자 목록에 아스트라는 없다. 네온과 아스트라를 잇는 조합은 사용자가 직접 짜는 방식이다."}}, {"@type": "Question", "name": "네온은 환각이 심한가?", "acceptedAnswer": {"@type": "Answer", "text": "AA-Omniscience 2차 집계에서 네온(high)의 환각률은 13.9%로 비교 모델보다 낮게 나온다. 다만 지식 문제 중심의 지표라서 논문·인용 정리 같은 연구 작업의 체감과 다를 수 있다. 출처와 수치는 원문과 대조하는 편이 안전하다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/gemini-4-neon-planner-astra-worker.webp" alt="제미나이 4 네온 갈아타기: 계획은 네온, 구현은 아스트라가 맞을까" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>제미나이 4 네온 갈아타기: 계획은 네온, 구현은 아스트라가 맞을까</h1>
+  <p class="sub">네온 계획에 아스트라 구현을 붙이는 조합이 퍼지고 있다. 한도, 환각, 글쓰기 품질을 공식 수치와 현장 후기로 따져 봤다.</p>
+  <div class="meta"><span>2026-12-04</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>구글이 11월 18일 공개한 Gemini 4 Neon을 두고 갈아타기 경험담이 늘었다. 클코단에서도 네온을 총괄로 세우고 아스트라를 구현 워커로 붙이는 조합이 가장 많이 거론됐다. 클로드는 마지막 검증에 돌린다는 사람이 많았다.</p>
+<p>이 기사가 답할 질문은 하나다. 네온은 어느 일에 맡기고, 어느 일에서 빼야 하는가.</p>
+<h2>네온은 Gemini 4의 중간 등급이고 유료 구독부터 열린다</h2>
+<p>네온은 Hydrogen과 Carbon 사이에 놓인 중간 모델이다. API 가격은 100만 토큰당 입력 3달러, 출력 15달러이고 컨텍스트는 100만 토큰이다. Gemini 앱에서는 Google AI Pro와 Ultra 구독자만 쓸 수 있고 무료 사용자에게는 열려 있지 않다.</p>
+<p>방에서는 학생용 프로 구독으로 네온을 high 설정에 돌려도 사용량이 의외로 넉넉하다는 후기가 나왔다. 구글 발표에 따르면 이 구독은 미국 대학생에게 12개월 무료로 주어지며 신청 기한은 12월 31일이다. 미국 밖에서는 한도가 절반인 AI Plus를 준다. 한도는 연산량 기준으로 5시간마다 갱신되고 주간 상한이 따로 있다.</p>
+<p>하나 더. 네온은 기본 추론 수준이 high이고 사고 토큰도 출력 요금으로 센다. 한도가 넉넉하다는 후기는 이 설정까지 감안한 체감이다.</p>
+<h2>네온이 계획하고 다른 모델이 구현하는 구조는 공식 기능이기도 하다</h2>
+<p>구글 Antigravity에는 Orchestrator 모드가 있다. 네온이 계획을 세우고 결과를 검토하면 Hydrogen이 파일 수정과 테스트 실행을 맡는다. Hydrogen이 막히면 제어권이 네온으로 돌아와 계획을 고친다. <code>/model</code>에서 Orchestrator를 고르고 플래너와 실행자를 지정하면 된다.</p>
+<p>플래너는 네온 외에 Carbon, Argon, Claude Opus 5.5도 고를 수 있다. 실행자는 Hydrogen 계열이나 Claude Sonnet 5.5로 제한되고 네온은 빠진다.</p>
+<p>방의 조합은 이 틀에서 한 발 나갔다. 실행자를 OpenAI의 GPT-6.2 Astra로 바꾼 것이다. 아스트라는 11월 17일 나왔고 API 가격은 입력 8달러, 출력 40달러다. 이 조합을 설정하는 공식 메뉴는 확인하지 못했다. 방에서도 연결 방식의 세부는 나오지 않았다.</p>
+<p>써본 사람들 사이에서는 네온이 아스트라 스레드를 여러 개 띄워 일을 나누고 주기적으로 사람에게 진행을 보고하게 하는 구성이 보인다. 구현이 약하다는 방의 평가와 방향이 같다.</p>
+<p>구현 쪽 병목은 아스트라의 한도다. ChatGPT Plus에서 아스트라는 Work와 Codex에서만 쓰이고 5시간 창당 로컬 메시지 6~50개로 안내된다. OpenAI 요금 페이지에 나온 추정치다. 구현 지시를 잘게 쪼개 낭비를 줄여야 한다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/gemini-4-neon-planner-astra-worker.webp" alt="" loading="lazy"><h2>폴더 전체 탐색은 네온이 하루, 아스트라가 일주일</h2>
+<p>방에서 가장 눈에 띈 비교는 탐색 속도였다. 폴더 전체를 훑어 연구 공백과 코딩 문제점을 찾게 했더니 네온은 하루 만에 끝냈고 아스트라는 일주일이 걸렸다. 조건이 같았는지는 알 수 없는 단일 경험담이다.</p>
+<p>공식 수치는 이 인상을 일부만 받친다. Artificial Analysis의 Coding Agent Index에서 네온은 58.6점으로 1위다. 종합 지능 지수에서는 Claude Fable 5.2가 1위이고, 아스트라와 네온이 60점대 초반으로 그 뒤를 잇는다.</p>
+<p>비용도 따져야 한다. 가장 높은 추론 설정(xhigh)에서 네온은 작업당 평균 21.5분이 걸렸다. 같은 설정에서 작업당 비용은 6.44달러였다. 한 리뷰의 CLI 비교에서는 빌드 속도에서 Claude Code가 앞섰다.</p>
+<p>탐색이 빠르다는 것과 구현이 싸고 빠르다는 것은 별개다. 방의 분업이 나온 배경이다.</p>
+<h2>환각 논쟁: 연구용 메인으로는 못 쓰겠다는 반론</h2>
+<p>방 안에서도 평가가 갈렸다. AI 연구 용도에서는 환각이 심해 메인으로 못 쓰겠다는 사람이 있었고 그쪽에서는 솔이 더 낫다고 했다.</p>
+<p>공개 수치는 반대 방향이다. AA-Omniscience에서 네온(high)은 정확도 59.4%, 환각률 13.9%다. 이 지표의 환각률은 모르는 문제에서 기권하지 않고 틀린 답을 낸 비율이다. 같은 표에서 환각률은 Opus 5.5가 50.3%, GPT-6.2 Sol이 55.4%로 나온다. OpenRouter 등 2차 사이트가 옮긴 수치이고 공식 리더보드는 직접 확인하지 못했다.</p>
+<p>방의 불만과 수치가 어긋나는 이유는 지표의 범위에 있다. 이 시험은 지식 문제 위주다. 논문 요약, 인용 정리, 수치 해석 같은 연구 작업의 환각은 다른 유형일 수 있다. 네온이 많이 알아서 단언도 많다는 해석도 있다.</p>
+<p>연구에 쓴다면 출처와 수치를 원문과 대조하는 단계를 따로 두는 쪽이 안전하다.</p>
+<h2>글쓰기와 프론트엔드는 만족, 최종 검수는 클로드</h2>
+<p>글쓰기 품질은 방에서 만족하는 평이 많았다. 휴머나이저를 돌려도 고칠 곳이 적다는 후기가 있었다. 반면 휴머나이저 뒤에 결국 클로드에게 검수를 맡긴다는 후기도 있었다. 둘은 충돌하지 않는다. 문장 질은 네온이 맡고 사실 확인은 다른 모델이 하는 분업이다.</p>
+<p>써본 사람들 사이에서도 문체가 자연스럽고 군더더기가 적다는 평이 많다. 프론트엔드에서는 Chrome 탭을 제어하고 모바일 뷰포트로 레이아웃을 확인하는 기능이 쓸 만하다고 한다. 네온을 글쓰기와 프론트엔드 디자인 워커로만 쓴다는 사용자가 방에 있었다.</p>
+<p>클로드의 위치는 흔들리고 있다.</p>
+<p>최근 클로드의 계획 품질이 별로라는 의견이 나왔다. 그래도 클로드는 완성본 기준 점검에는 계속 쓰인다. Antigravity가 Opus 5.5를 플래너로 선택할 수 있게 둔 점을 보면 계획 단계에서 클로드를 완전히 뺄 이유가 없다.</p>
+<p>3단 분업(네온 계획, 아스트라 구현, 클로드 검수)을 짜면 한도가 세 군데서 소진된다. 구독마다 5시간 창이 따로 돌기 때문이다. 어느 단계를 줄여도 결과가 유지되는지는 자기 작업으로 한 번씩 재 봐야 안다. 방의 누구도 아직 그 측정값을 내놓지 않았다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">제미나이 4 네온</span><span class="chip">Gemini 4 Neon</span><span class="chip">GPT-6.2 아스트라</span><span class="chip">Antigravity Orchestrator</span><span class="chip">AI 코딩 에이전트</span><span class="chip">Google AI Pro 학생</span><span class="chip">모델 역할 분담</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://www.techverdict.io/articles/gemini-4-neon-review-2026" rel="nofollow noopener">https://www.techverdict.io/articles/gemini-4-neon-review-2026</a></li><li><a href="https://axythic.com/blog/ai/gpt-6-2-astra-vs-gemini-4-neon/" rel="nofollow noopener">https://axythic.com/blog/ai/gpt-6-2-astra-vs-gemini-4-neon/</a></li><li><a href="https://discuss.ai.google.dev/t/gemini-4-neon-and-orchestrator-neon-are-now-available-in-google-antigravity/202301" rel="nofollow noopener">https://discuss.ai.google.dev/t/gemini-4-neon-and-orchestrator-neon-are-now-avai</a></li><li><a href="https://alphasignal.ai/news/google-s-antigravity-orchestrator-lets-developers-mix-gemini-and-claude-models" rel="nofollow noopener">https://alphasignal.ai/news/google-s-antigravity-orchestrator-lets-developers-mi</a></li><li><a href="https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-ai/" rel="nofollow noopener">https://blog.google/innovation-and-ai/products/gemini-app/student-offer-google-a</a></li><li><a href="https://learn.chatgpt.com/docs/pricing" rel="nofollow noopener">https://learn.chatgpt.com/docs/pricing</a></li><li><a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex" rel="nofollow noopener">https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-</a></li><li><a href="https://openrouter.ai/google/gemini-4-neon" rel="nofollow noopener">https://openrouter.ai/google/gemini-4-neon</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>제미나이 4 네온은 무료로 쓸 수 있나?</h2><p class="sum">무료 사용자에게는 열려 있지 않다. Gemini 앱에서는 Google AI Pro와 Ultra 구독자가 쓰고, API는 유료 티어에서 gemini-4-neon으로 호출한다. 미국 대학생은 12월 31일까지 신청하면 AI Pro를 12개월 무료로 받는다.</p></article><article class="dcard"><div class="t">Q</div><h2>네온으로 계획하고 아스트라로 구현하는 조합이 공식 지원되나?</h2><p class="sum">Antigravity Orchestrator는 네온 플래너에 Hydrogen이나 Claude Sonnet 5.5 실행자를 붙이는 구조이고 실행자 목록에 아스트라는 없다. 네온과 아스트라를 잇는 조합은 사용자가 직접 짜는 방식이다.</p></article><article class="dcard"><div class="t">Q</div><h2>네온은 환각이 심한가?</h2><p class="sum">AA-Omniscience 2차 집계에서 네온(high)의 환각률은 13.9%로 비교 모델보다 낮게 나온다. 다만 지식 문제 중심의 지표라서 논문·인용 정리 같은 연구 작업의 체감과 다를 수 있다. 출처와 수치는 원문과 대조하는 편이 안전하다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-03-1800.html">2026-12-03 12-03 13:21~17:49</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
