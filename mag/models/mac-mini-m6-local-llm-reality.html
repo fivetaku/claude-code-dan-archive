@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>맥미니 M6 32GB 로컬 LLM 현실: 프리필은 빨라도 메모리가 한계 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="M6 맥미니 32GB에서 Qwen·Gemma 같은 로컬 모델은 어디까지 쓸 만한가. 프리필과 디코드 속도, 메모리 대역폭, 모델 용량으로 현실적인 기대치를 짚는다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/mac-mini-m6-local-llm-reality.html">
+<meta property="og:title" content="맥미니 M6 32GB 로컬 LLM 현실: 프리필은 빨라도 메모리가 한계">
+<meta property="og:description" content="M6 맥미니 32GB에서 Qwen·Gemma 같은 로컬 모델은 어디까지 쓸 만한가. 프리필과 디코드 속도, 메모리 대역폭, 모델 용량으로 현실적인 기대치를 짚는다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/mac-mini-m6-local-llm-reality.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "맥미니 M6 32GB 로컬 LLM 현실: 프리필은 빨라도 메모리가 한계", "description": "M6 맥미니 32GB에서 Qwen·Gemma 같은 로컬 모델은 어디까지 쓸 만한가. 프리필과 디코드 속도, 메모리 대역폭, 모델 용량으로 현실적인 기대치를 짚는다.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/mac-mini-m6-local-llm-reality.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "로컬 LLM, 맥미니 M6, Qwen, Gemma 4, MLX, 프리필, 메모리 대역폭", "image": "https://chat.axwith.com/mag/hero/mac-mini-m6-local-llm-reality.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "M6 맥미니 32GB에서 Qwen이나 Gemma를 돌릴 수 있나?", "acceptedAnswer": {"@type": "Answer", "text": "Gemma 4 26B MoE나 12B급은 4비트로 용량상 들어간다. 31B 덴스는 컨텍스트가 짧을 때만 가능하다는 평가가 많다. 다만 대역폭이 170GB/s라 디코드 속도는 기대보다 낮을 수 있다."}}, {"@type": "Question", "name": "뉴럴 엔진이 두 배면 로컬 LLM도 두 배 빨라지나?", "acceptedAnswer": {"@type": "Answer", "text": "아니다. 일반적인 Ollama·LM Studio·MLX 경로는 주로 GPU를 쓴다. Apple이 밝힌 최대 4배는 M5 GPU 뉴럴 가속기가 줄인 첫 토큰까지의 시간이고, 이후 토큰 속도는 약 1.2배 개선에 그쳤다."}}, {"@type": "Question", "name": "로컬 모델은 어떤 용도로 쓰는 게 현실적인가?", "acceptedAnswer": {"@type": "Answer", "text": "임베딩, 분류, 개인정보 마스킹처럼 작고 반복적인 보조 작업이 현실적이다. 복잡한 추론이나 에이전트 코딩은 클라우드 모델에 맡기는 구성이 흔하다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/mac-mini-m6-local-llm-reality.webp" alt="맥미니 M6 32GB 로컬 LLM 현실: 프리필은 빨라도 메모리가 한계" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>맥미니 M6 32GB 로컬 LLM 현실: 프리필은 빨라도 메모리가 한계</h1>
+  <p class="sub">M5부터 붙은 뉴럴 가속기로 입력 처리는 4배 빨라졌지만, 답이 나오는 속도와 32GB 상한은 그대로다. 맥에서 로컬 모델을 어디까지 기대할지 따져 본다.</p>
+  <div class="meta"><span>2026-12-08</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>M6 맥미니가 나오자 &quot;32GB면 Qwen이 꽤 돌아간다&quot;는 이야기가 AI 개발자 커뮤니티에 돌았다. 반대편에는 M4 기본형에서 9B급 모델도 버거웠다는 경험담이 있다. 두 말이 모두 맞을 수 있을까. 이 글은 프리필과 디코드를 나눠서 맥미니에서 로컬 모델에 무엇을 기대해도 되는지 답한다.</p>
+<h2>속도가 두 종류라는 점부터</h2>
+<p>로컬 LLM의 체감 속도는 두 단계로 갈린다. 프롬프트를 읽는 프리필, 그리고 답을 한 토큰씩 내놓는 디코드다. 프리필은 계산량이 병목이다. 디코드는 토큰마다 모델 가중치를 메모리에서 읽어야 해서 메모리 대역폭이 병목이다. 4비트 9B 모델의 가중치는 약 5GB 남짓이다. 대역폭이 153GB/s라면 디코드 상한은 초당 30토큰 안팎이고, GPU가 아무리 빨라도 이 상한은 못 넘는다.</p>
+<p>M6에서 &quot;성능이 좋아졌다&quot;는 말이 어느 단계를 가리키는지 먼저 봐야 한다.</p>
+<h2>4배는 첫 토큰까지의 이야기다</h2>
+<p>Apple 머신러닝 리서치 블로그에 따르면 M5의 GPU 뉴럴 가속기를 MLX로 쓰면 M4 대비 첫 토큰까지 걸리는 시간이 최대 4배 줄어든다. Qwen3-14B 4비트에서 4.06배, 30B MoE에서 3.52배가 나왔다. 그런데 이후 토큰을 만드는 속도는 약 1.19~1.27배 빨라지는 데 그쳤다. 대역폭 증가폭과 비슷한 수준이다.</p>
+<p>긴 문서를 던지고 요약을 받는 작업은 체감이 크다. 짧은 질문에 긴 답을 받는 작업은 별로 달라지지 않는다. M6가 M4·M5보다 프리필이 낫다는 방 안의 인상도 이 구조와 맞는다. 다만 공식 수치가 말하는 것은 &quot;첫 토큰&quot; 개선일 뿐, 전체 작업이 4배가 됐다는 뜻은 아니다.</p>
+<p>써본 사람들 사이에서는 뉴럴 엔진 두 배라는 문구를 로컬 LLM 두 배로 읽으면 안 된다는 반응도 많다. Ollama나 LM Studio류는 주로 GPU 위에서 돌고, 속도 향상은 GPU 안의 뉴럴 가속기 쪽에서 오기 때문이다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/mac-mini-m6-local-llm-reality.webp" alt="" loading="lazy"><h2>32GB와 170GB/s가 정하는 천장</h2>
+<p>Apple 발표와 제품 정보를 종합하면 M6 맥미니는 16·24·32GB 구성이 있고 32GB가 최대다. 대역폭은 16GB 모델이 153GB/s, 24GB와 32GB 모델이 170GB/s다. 기존 M4 맥미니는 120GB/s였다. 기본형 가격은 899달러, 32GB로 올리면 1,299달러 수준으로 알려져 있다.</p>
+<p>32GB로 바꿔도 용량만 늘 뿐 대역폭은 24GB와 같다. 디코드 속도는 늘지 않는다.</p>
+<p>M4 기본형에서 9B 모델이 힘겨웠다는 경험은 이 숫자로 설명된다. 16GB에서는 운영체제와 앱이 3~5GB를 쓰고 컨텍스트가 길어지면 KV 캐시가 더 먹는다. 대역폭도 낮다.</p>
+<h2>Qwen과 Gemma는 어느 크기까지 되나</h2>
+<p>용량 기준으로 보면 32GB에서 돌릴 수 있는 범위는 의외로 넓다. 서드파티 가이드들이 제시하는 Gemma 4 4비트 가중치 크기는 다음과 같다.</p>
+<ul><li>12B는 약 6.7GB로 16GB 머신에서도 충분하다.</li><li>26B A4B(MoE)는 약 14~17GB다.</li><li>31B 덴스는 약 17.5GB이고, 가이드마다 32GB 이상을 권한다.</li></ul>
+<p>방에서 나온 &quot;Gemma4는 96GB급이 필요하다&quot;는 주장은 이 자료와 다르다. 가중치 크기와 별개로 긴 컨텍스트나 높은 정밀도, 에이전트 작업을 얹으면 여유가 빨리 줄어드는 건 사실이다. 같은 모델이라도 &quot;돌아간다&quot;와 &quot;쓸 만하다&quot;는 기준이 사람마다 다르다. 가이드끼리도 26B가 24GB에서 편한지, 32GB에서도 빠듯한지 의견이 갈린다.</p>
+<p>MoE 모델은 한 번에 일부 전문가만 읽으므로 디코드에서 유리하다. 32GB 맥미니에서 &quot;Qwen이 괜찮다&quot;는 소문이 나온다면 대체로 이런 MoE나 중간 크기 모델일 가능성이 높다. 방에서는 로컬 모델에 대한 기대치를 낮춰야 한다는 반응이 이어졌다.</p>
+<h2>클라우드 모델을 대체하긴 어렵다</h2>
+<p>Claude나 GPT급 에이전트 코딩을 대체하려는 기대는 용량에서 막힌다. 최상위 오픈 모델들은 가장 압축한 버전도 수십~수백 GB라서 맥미니 32GB에는 들어가지 않는다.</p>
+<p>그래서 맥미니에서 로컬 모델은 임베딩이나 분류 같은 보조 작업에 쓰는 편이 현실적이라는 의견이 방에서 나왔다. 보안과 개인정보 이유로 로컬이 필요한 경우도 있지만, 실제로는 민감한 정보를 가리는 마스킹 단계 정도에 쓴다는 정리였다. 써본 사람들 중에도 단순 반복 작업은 작은 로컬 모델에 맡기고 추론이 필요한 작업은 클라우드로 보내는 구성을 택하는 경우가 많다.</p>
+<p>맥미니의 강점은 저전력으로 24시간 켜둘 수 있다는 점이다. 에이전트 상주 서버로는 좋은 선택이다.</p>
+<h2>사기 전에 확인할 것</h2>
+<p>사용 패턴이 긴 문서 요약이나 RAG처럼 입력이 긴 작업인지부터 본다. 그렇다면 M5 이후의 프리필 개선이 체감된다. 답이 긴 생성이 중심이면 대역폭이 높은 M5 Pro(307GB/s) 쪽이 나을 수 있고, 같은 돈이면 M5 Pro 맥미니가 낫다는 평가도 있다.</p>
+<p>로컬이 정말 필요한 작업이 마스킹과 임베딩뿐이라면 16GB로 충분할지도 모른다. 로컬이 구독을 대체하느냐고 묻기 전에, 지금 클라우드에 보내는 작업 중 로컬로 내려도 되는 비율이 얼마인지부터 세어 보는 편이 빠르다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">로컬 LLM</span><span class="chip">맥미니 M6</span><span class="chip">Qwen</span><span class="chip">Gemma 4</span><span class="chip">MLX</span><span class="chip">프리필</span><span class="chip">메모리 대역폭</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://machinelearning.apple.com/research/exploring-llms-mlx-m5" rel="nofollow noopener">https://machinelearning.apple.com/research/exploring-llms-mlx-m5</a></li><li><a href="https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/" rel="nofollow noopener">https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-bi</a></li><li><a href="https://zeerawireless.com/blogs/news/mac-mini-m6-16gb-vs-24gb-vs-32gb" rel="nofollow noopener">https://zeerawireless.com/blogs/news/mac-mini-m6-16gb-vs-24gb-vs-32gb</a></li><li><a href="https://appleinsider.com/inside/mac-mini/vs/m6-mac-mini-vs-m4-mac-mini-compact-powerhouses-compared" rel="nofollow noopener">https://appleinsider.com/inside/mac-mini/vs/m6-mac-mini-vs-m4-mac-mini-compact-p</a></li><li><a href="https://sudoall.com/gemma-4-31b-apple-silicon-local-guide/" rel="nofollow noopener">https://sudoall.com/gemma-4-31b-apple-silicon-local-guide/</a></li><li><a href="https://gemma4all.com/blog/gemma-4-hardware-requirements" rel="nofollow noopener">https://gemma4all.com/blog/gemma-4-hardware-requirements</a></li><li><a href="https://www.techplained.com/qwen-3-5-apple-silicon" rel="nofollow noopener">https://www.techplained.com/qwen-3-5-apple-silicon</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>M6 맥미니 32GB에서 Qwen이나 Gemma를 돌릴 수 있나?</h2><p class="sum">Gemma 4 26B MoE나 12B급은 4비트로 용량상 들어간다. 31B 덴스는 컨텍스트가 짧을 때만 가능하다는 평가가 많다. 다만 대역폭이 170GB/s라 디코드 속도는 기대보다 낮을 수 있다.</p></article><article class="dcard"><div class="t">Q</div><h2>뉴럴 엔진이 두 배면 로컬 LLM도 두 배 빨라지나?</h2><p class="sum">아니다. 일반적인 Ollama·LM Studio·MLX 경로는 주로 GPU를 쓴다. Apple이 밝힌 최대 4배는 M5 GPU 뉴럴 가속기가 줄인 첫 토큰까지의 시간이고, 이후 토큰 속도는 약 1.2배 개선에 그쳤다.</p></article><article class="dcard"><div class="t">Q</div><h2>로컬 모델은 어떤 용도로 쓰는 게 현실적인가?</h2><p class="sum">임베딩, 분류, 개인정보 마스킹처럼 작고 반복적인 보조 작업이 현실적이다. 복잡한 추론이나 에이전트 코딩은 클라우드 모델에 맡기는 구성이 흔하다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-07-1800.html">2026-12-07 12-07 13:21~17:44</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
