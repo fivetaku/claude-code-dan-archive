@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 하네스, 순정으로 쓸까 오모 같은 플러그인을 얹을까 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="oh-my-claudecode·Pi·가재코드·Hermes 에이전트의 구조와 차이를 정리하고, 순정 Claude Code와 하네스 중 무엇을 고를지 판단 기준을 제시한다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/tools/claude-code-vanilla-vs-harness-plugins.html">
+<meta property="og:title" content="Claude Code 하네스, 순정으로 쓸까 오모 같은 플러그인을 얹을까">
+<meta property="og:description" content="oh-my-claudecode·Pi·가재코드·Hermes 에이전트의 구조와 차이를 정리하고, 순정 Claude Code와 하네스 중 무엇을 고를지 판단 기준을 제시한다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/tools/claude-code-vanilla-vs-harness-plugins.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 하네스, 순정으로 쓸까 오모 같은 플러그인을 얹을까", "description": "oh-my-claudecode·Pi·가재코드·Hermes 에이전트의 구조와 차이를 정리하고, 순정 Claude Code와 하네스 중 무엇을 고를지 판단 기준을 제시한다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/tools/claude-code-vanilla-vs-harness-plugins.html"}, "articleSection": "도구·라이브러리", "keywords": "Claude Code, oh-my-claudecode, 하네스, Pi 코딩 에이전트, Hermes Agent, 가재코드, Pareto 라우터", "image": "https://chat.axwith.com/mag/hero/claude-code-vanilla-vs-harness-plugins.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "oh-my-claudecode는 무엇이고 어떻게 설치하나?", "acceptedAnswer": {"@type": "Answer", "text": "Yeachan Heo가 만든 Claude Code용 멀티 에이전트 플러그인이다. 플러그인 마켓플레이스에 저장소를 추가해 설치하고 /omc-setup을 실행한 뒤 autopilot, team, ralph 같은 모드를 말로 호출한다."}}, {"@type": "Question", "name": "Pi 코딩 에이전트는 Claude Code와 무엇이 다른가?", "acceptedAnswer": {"@type": "Answer", "text": "Pi는 read, write, edit, bash 네 가지 도구와 짧은 시스템 프롬프트만 기본으로 갖춘 미니멀 에이전트다. 나머지 기능은 TypeScript 확장과 스킬로 직접 붙이며 여러 모델 제공자와 연결된다."}}, {"@type": "Question", "name": "Hermes 에이전트로 Claude Code를 쓸 수 있나?", "acceptedAnswer": {"@type": "Answer", "text": "Hermes 저장소의 claude-code 스킬이 Claude Code CLI에 작업을 위임한다. claude -p 출력 모드나 tmux 세션으로 제어하고, 기억과 일정은 Hermes가 맡고 코딩은 Claude Code가 한다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/claude-code-vanilla-vs-harness-plugins.webp" alt="Claude Code 하네스, 순정으로 쓸까 오모 같은 플러그인을 얹을까" loading="eager">
+<header>
+  <span class="catchip c-tool">도구·라이브러리</span>
+  <h1>Claude Code 하네스, 순정으로 쓸까 오모 같은 플러그인을 얹을까</h1>
+  <p class="sub">oh-my-claudecode, Pi, 가재코드, Hermes까지. 남들이 좋다는 하네스를 그대로 가져다 써도 되는지 따져 본다.</p>
+  <div class="meta"><span>2026-12-09</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>남이 좋다고 하는 하네스를 그대로 가져다 써도 될까. 클코단 방에서 이 질문이 순정 대 하네스 논쟁으로 번졌다. 오모를 명품이라 부르는 사람이 있었고, 순정으로 두 달만 써 보고 돌아오겠다는 사람도 있었다. Pi를 권하는 목소리도 나왔다. 하네스마다 무엇을 얹고 무엇을 덜어내는지 보면 고르는 기준이 보인다.</p>
+<h2>오모는 Claude Code 위에 팀 작업 틀을 얹는다</h2>
+<p>오모는 oh-my-claudecode의 약칭이다. 제작자는 Yeachan Heo이고 Claude Code 플러그인으로 설치한다. GitHub 저장소 설명에는 &quot;팀 우선 멀티 에이전트 오케스트레이션&quot;이라고 적혀 있다.</p>
+<p>모드는 세 가지다.</p>
+<ul><li><strong>team</strong>: 계획, PRD, 실행, 검증, 수정을 단계별 파이프라인으로 돌린다. 프로젝트 문서가 권장 모드로 꼽는 것도 이쪽이다.</li><li><strong>autopilot</strong>: 리드 에이전트 하나가 분석부터 QA까지 혼자 끌고 간다.</li><li><strong>ralph</strong>: 작업이 끝날 때까지 검증 리뷰어와 함께 반복하는 끈질긴 모드다.</li></ul>
+<p>설치는 플러그인 마켓플레이스에 저장소를 추가하고 <code>/omc-setup</code>을 실행하면 끝난다. 이후엔 &quot;autopilot: REST API 만들어 줘&quot;처럼 말로 시키면 된다. 같은 제작자가 만든 oh-my-codex도 있다. Codex CLI를 대체하지 않고 그 위에 워크플로와 상태 관리 층을 얹는다.</p>
+<p>오모를 높게 치는 쪽의 논리는 단순하다. 전문 에이전트와 실행 모드가 미리 짜여 있으니 하네스를 직접 설계할 필요가 없다. 방에서도 자기 하네스가 오모에서 영감을 많이 받았다는 이야기가 나왔다.</p>
+<h2>순정 옹호론은 측정되지 않은 약속을 문제 삼는다</h2>
+<p>반대편 논거도 구체적이다. 한 개발자는 &quot;플러그인은 남의 하네스&quot;라는 글에서 오모를 포함한 플러그인 몇 개를 자기 환경에서 뺐다. 오모가 이벤트 11종에 훅을 건다고 짚었고, README의 &quot;토큰 30~50% 절감&quot; 주장에서는 확인 가능한 측정을 찾지 못했다고 했다.</p>
+<p>보안 우려도 나온다. 권한 규칙은 Claude가 부르는 도구 호출에만 적용될 뿐, 플러그인이 스스로 실행하는 동작은 그 바깥이라는 지적이다. 내장된 /code-review, /security-review, /simplify가 일부 역할을 대신한다는 말도 덧붙였다.</p>
+<p>유지보수 위험도 거론된다. 한 개발 블로그는 공식 Agent Teams 같은 기능이 따라잡으면 커뮤니티 도구가 방치되는 일이 많다고 경고했다.</p>
+<p>오모 리뷰 중에는 반대 결론도 있다. Claude Code가 작업의 중심이고 팀 단위 운영 층이 필요하다면 평가해 볼 만하다는 평이다. 가끔 단일 에이전트로 고치는 정도면 과하다는 단서가 붙는다. 순정과 오모를 엄밀히 비교한 벤치마크는 이번 조사에서 찾지 못했다.</p>
+<p>써 본 사람들 사이에선 &quot;하네스는 결국 내 시행착오를 굳힌 기록인데, 남의 틀에 맞추면 오히려 갇힌다&quot;는 불만이 자주 보인다. 방에서 나온 비판도 같은 방향이었다. 오모를 쓰던 사람들이 대부분이었고, 기능보다 틀에 맞춰야 하는 압박을 문제 삼았다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/claude-code-vanilla-vs-harness-plugins.webp" alt="" loading="lazy"><h2>Pi는 반대 방향으로 간다</h2>
+<p>순정에 만족하지 못하면서 오모도 부담스러운 사람에게는 방에서 Pi가 추천됐다. Pi(pi.dev)는 Mario Zechner가 만든 오픈소스 터미널 코딩 에이전트다. 기본 도구는 read, write, edit, bash 네 개뿐이다. 모델이 코딩 에이전트의 역할을 이미 학습했으니 긴 시스템 프롬프트가 필요 없다는 설계 논리를 따른다.</p>
+<p>나머지는 TypeScript 확장과 스킬로 직접 붙인다. 여러 모델 제공자와 연결되고, 대화형 TUI 외에 <code>pi -p</code> 출력 모드, RPC 모드, Node용 SDK도 쓸 수 있다. 설치는 <code>npm install -g @earendil-works/pi-coding-agent</code>다. 예전 패키지 이름은 2026년 5월에 폐기됐고 저장소도 earendil-works로 옮겨졌다. 옛 글의 설치 명령을 그대로 따라 하면 막힐 수 있다.</p>
+<p>Pi는 기본을 줄이고 내가 쌓는 쪽이다. 오모는 이미 쌓인 것을 빌리는 쪽에 가깝다. &quot;클로드에게 오모와 가재코드를 읽히고 내 하네스를 만들게 하자&quot;는 방의 농담은 사실 두 선택지의 절충안이다.</p>
+<p>가재코드(gajae-code)도 Yeachan Heo의 프로젝트다. README는 인터뷰, 계획, 비평을 거쳐 승인을 받은 뒤 실행하는 계획 우선 흐름을 내세운다. 이미 구독 중인 Claude·Codex 등의 요금제를 <code>/login</code>으로 연결하니 별도 API 과금은 피한다. 다만 실험적 베타 단계이고, 독립적인 리뷰 기사는 찾지 못했다.</p>
+<h2>Hermes와 Pareto는 하네스가 아니라 다른 층의 이야기다</h2>
+<p>방에서 Hermes 에이전트는 남이 좋다니까 그냥 쓰면 곤란하겠다는 반응을 받았다. 이름이 같은 층에 놓이기 쉽지만 역할은 다르다.</p>
+<p>Hermes는 Nous Research가 만든 오픈소스 에이전트로, 기억과 일정, 채널을 맡는 상시 가동 층이다. 저장소의 <code>claude-code</code> 스킬이 Claude Code CLI에 코딩 작업을 위임한다. 방식은 <code>claude -p</code> 출력 모드를 쓰거나 tmux로 화면을 읽고 키를 보내는 두 가지다. 작업마다 작업 디렉터리를 지정해 돌린다. 코드를 읽고 쓰는 쪽은 Claude Code다.</p>
+<p>Pareto는 이름이 겹치는 것이 여러 개다. OpenRouter의 <code>openrouter/pareto-code</code>는 최소 코딩 점수를 지정하면 조건에 맞는 모델을 골라 주는 라우터다. Pareto Inference는 Claude Code를 연결하는 별도 서비스다. Claude Code는 Anthropic 메시지 형식으로 말하고 Pareto는 Chat Completions로 답하기 때문에, 중간에서 Claude Code Router가 형식을 변환한다. Claude Code용 메타 프롬프팅 프레임워크 중에도 pareto 계열 이름이 있다.</p>
+<p>순정이 파레토라는 방의 농담은 최소한으로 쓰고 가성비를 누린다는 뜻으로 읽힌다. 서비스 이름과 겹치니 검색할 때 헷갈리기 쉽다.</p>
+<h2>무엇을 기준으로 고를까</h2>
+<p>가장 쓸 만한 방법은 순정을 2달 써 보고 판단하겠다는 방의 계획이다. 하네스를 얹기 전에 순정에서 어디가 막히는지부터 적어 둬야 한다. 막힌 곳이 병렬 작업이면 team 모드가, 반복 검증이면 ralph가 답일 수 있다. 막힌 곳이 없다면 얹을 이유도 없다.</p>
+<p>플러그인을 들이기 전에 확인할 것은 세 가지다.</p>
+<ul><li>어떤 이벤트에 훅이 걸리는지</li><li>토큰 절감 같은 광고 문구에 측정 근거가 있는지</li><li>공식 기능이 같은 일을 이미 하는지</li></ul>
+<p>Pi가 던지는 질문은 다르다. 내 작업 방식을 코드로 굳힐 의지가 있느냐다. 있다면 기본 도구 네 개에서 출발해도 되고, 없다면 순정이 낫다.</p>
+<p>오모 같은 도구는 모델이 좋아질수록 일부가 흡수된다. 지금 하네스가 메우는 틈이 반년 뒤에도 틈일까. 순정과 하네스를 고르는 가장 현실적인 기준은 이 질문일 것이다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Claude Code</span><span class="chip">oh-my-claudecode</span><span class="chip">하네스</span><span class="chip">Pi 코딩 에이전트</span><span class="chip">Hermes Agent</span><span class="chip">가재코드</span><span class="chip">Pareto 라우터</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://github.com/yeachan-heo/oh-my-claudecode" rel="nofollow noopener">https://github.com/yeachan-heo/oh-my-claudecode</a></li><li><a href="https://oh-my-claudecode.dev/" rel="nofollow noopener">https://oh-my-claudecode.dev/</a></li><li><a href="https://vanja.io/claude-code-plugins/" rel="nofollow noopener">https://vanja.io/claude-code-plugins/</a></li><li><a href="https://vibecodinghub.org/blog/oh-my-claudecode-review" rel="nofollow noopener">https://vibecodinghub.org/blog/oh-my-claudecode-review</a></li><li><a href="https://jeongil.dev/en/blog/trends/claude-code-agent-teams/" rel="nofollow noopener">https://jeongil.dev/en/blog/trends/claude-code-agent-teams/</a></li><li><a href="https://www.npmjs.com/package/@mariozechner/pi-coding-agent" rel="nofollow noopener">https://www.npmjs.com/package/@mariozechner/pi-coding-agent</a></li><li><a href="https://explainx.ai/blog/pi-minimal-agent-harness-mario-zechner-guide-2026" rel="nofollow noopener">https://explainx.ai/blog/pi-minimal-agent-harness-mario-zechner-guide-2026</a></li><li><a href="https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agents/claude-code/SKILL.md" rel="nofollow noopener">https://github.com/NousResearch/hermes-agent/blob/main/skills/autonomous-ai-agen</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>oh-my-claudecode는 무엇이고 어떻게 설치하나?</h2><p class="sum">Yeachan Heo가 만든 Claude Code용 멀티 에이전트 플러그인이다. 플러그인 마켓플레이스에 저장소를 추가해 설치하고 /omc-setup을 실행한 뒤 autopilot, team, ralph 같은 모드를 말로 호출한다.</p></article><article class="dcard"><div class="t">Q</div><h2>Pi 코딩 에이전트는 Claude Code와 무엇이 다른가?</h2><p class="sum">Pi는 read, write, edit, bash 네 가지 도구와 짧은 시스템 프롬프트만 기본으로 갖춘 미니멀 에이전트다. 나머지 기능은 TypeScript 확장과 스킬로 직접 붙이며 여러 모델 제공자와 연결된다.</p></article><article class="dcard"><div class="t">Q</div><h2>Hermes 에이전트로 Claude Code를 쓸 수 있나?</h2><p class="sum">Hermes 저장소의 claude-code 스킬이 Claude Code CLI에 작업을 위임한다. claude -p 출력 모드나 tmux 세션으로 제어하고, 기억과 일정은 Hermes가 맡고 코딩은 Claude Code가 한다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="vibe-sunsang-claude-code-score.html">바이브선생, 클로드코드 대화 로그로 AI 협업 실력 점수 매기기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kiro-claude-codex-workflow.html">키로(Kiro) 실사용기: 클로드·코덱스와 병행 조합은?</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="ai-slop-style-cloning-tools.html">AI 슬롭체를 넘어서려는 클로드 코드 문체 복제 도구들</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="ai-tax-invoice-automation-bolta-popbill.html">세금계산서, AI에게 말로 시키는 시대: 볼타 vs 팝빌</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="claude-code-account-switch-tools.html">클로드코드 한도 걸릴 때 계정 갈아타는 멀티 계정 스위치 도구들</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-08-1800.html">2026-12-08 12-08 13:31~17:30</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
