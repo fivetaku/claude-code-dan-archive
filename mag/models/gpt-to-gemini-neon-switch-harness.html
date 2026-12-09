@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT 쓰다 제미나이 Neon으로 갈아타기 전에 따질 것들 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="GPT Pro 사용자가 Antigravity CLI(agy)와 Gemini 4 Neon으로 옮길지 고민할 때 확인할 접근 조건·한도·하네스 이전 비용과 GPT-6 Astra 대안을 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/gpt-to-gemini-neon-switch-harness.html">
+<meta property="og:title" content="GPT 쓰다 제미나이 Neon으로 갈아타기 전에 따질 것들">
+<meta property="og:description" content="GPT Pro 사용자가 Antigravity CLI(agy)와 Gemini 4 Neon으로 옮길지 고민할 때 확인할 접근 조건·한도·하네스 이전 비용과 GPT-6 Astra 대안을 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/gpt-to-gemini-neon-switch-harness.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GPT 쓰다 제미나이 Neon으로 갈아타기 전에 따질 것들", "description": "GPT Pro 사용자가 Antigravity CLI(agy)와 Gemini 4 Neon으로 옮길지 고민할 때 확인할 접근 조건·한도·하네스 이전 비용과 GPT-6 Astra 대안을 정리했다.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/gpt-to-gemini-neon-switch-harness.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "Antigravity CLI, agy, Gemini 4 Neon, GPT-6 Astra, AI 코딩 에이전트, 하네스, Google AI Ultra", "image": "https://chat.axwith.com/mag/hero/gpt-to-gemini-neon-switch-harness.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "agy(Antigravity CLI)는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "구글이 Gemini CLI를 대체해 내놓은 터미널 기반 코딩 에이전트입니다. Go로 만든 바이너리이고 Gemini와 Claude, gpt-oss 모델을 고를 수 있습니다."}}, {"@type": "Question", "name": "Gemini 4 Neon은 누가 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "Antigravity의 데스크톱 앱, CLI, IDE 확장에서 유료 Google AI Pro와 Ultra 구독자에게 배포됐습니다. 일부 구독자가 모델이 보이지 않는다고 보고한 포럼 글이 있습니다."}}, {"@type": "Question", "name": "ChatGPT Plus에서 GPT-6 Astra를 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI 도움말 기준으로 Plus는 ChatGPT Work와 Codex에서 쓸 수 있고 일반 채팅에서는 쓸 수 없습니다. 한도는 제한적입니다."}}, {"@type": "Question", "name": "Gemini CLI 설정을 agy로 옮길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "`agy plugin import gemini`로 확장, 스킬, 레거시 명령, MCP 서버 정의를 플러그인으로 변환합니다. GEMINI.md와 AGENTS.md는 그대로 읽습니다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/gpt-to-gemini-neon-switch-harness.webp" alt="GPT 쓰다 제미나이 Neon으로 갈아타기 전에 따질 것들" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>GPT 쓰다 제미나이 Neon으로 갈아타기 전에 따질 것들</h1>
+  <p class="sub">GPT Pro 구독자가 agy와 제미나이 Ultra를 저울질한다. Neon 접근 조건, 구독 한도, 하네스 이전 비용을 따져 봤다.</p>
+  <div class="meta"><span>2026-12-09</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>GPT와 제미나이 Pro를 함께 구독하는 사람이 &quot;GPT를 접고 agy나 제미나이 Ultra로 가야 하나&quot;라고 물었다. 답글에는 클로드 쪽 이슈 때문에 Neon으로 넘어가는 사람이 많다는 말이 달렸다. Neon과 Astra를 같이 쓰면 궁합이 좋다는 이야기도 나왔다. 반대편에는 클코 기준으로 하네스를 짜 놓아서 옮기기 부담스럽다는 의견이 있었다. 클로드의 다음 모델도 곧 나온다니 기다리겠다는 사람도 있었다.</p>
+<p>이 기사는 한 가지에 답한다. <strong>구독을 바꾸기 전에, 무엇을 확인하면 갈아탈 값이 있는지 판단할 수 있는가.</strong></p>
+<h2>agy는 Gemini CLI를 대체한 도구다</h2>
+<p>agy는 구글의 Antigravity CLI다. 구글은 5월 19일 I/O에서 Gemini CLI를 Antigravity CLI로 넘기겠다고 발표했다. 6월 18일부터는 Google AI Pro·Ultra 구독자와 무료 개인 사용자의 Gemini CLI 요청 처리를 멈췄다. 유료 Gemini API 키나 엔터프라이즈 라이선스 쪽은 계속 쓸 수 있다.</p>
+<p>구조도 달라졌다. Gemini CLI는 TypeScript 기반 오픈소스였지만 Antigravity CLI는 Go로 만든 미리 빌드된 바이너리이고 소스는 닫혀 있다. 설치는 <code>brew install --cask antigravity-cli</code> 또는 공식 설치 스크립트로 한다.</p>
+<p>지원 모델도 넓어졌다. Gemini뿐 아니라 Claude 계열 모델도 고를 수 있다. 다만 Claude 모델은 체험판이 아닌 유료 AI Pro 이상에서만 열린다.</p>
+<h2>Neon은 어느 구독에서 어디까지 열리나</h2>
+<p>구글은 11월 18일 Gemini 4 Neon을 내놓았다. Antigravity의 데스크톱 앱, CLI, IDE 확장에서 유료 Google AI Pro와 Ultra 구독자에게 순차 배포했고, 모델을 직접 고르지 않은 새 대화는 Neon이 기본값이다.</p>
+<p>방에서 &quot;Neon을 안티에서만 쓸 수 있느냐&quot;는 질문이 나왔다. 안티 하네스는 마음에 안 들어서 다른 곳에서 불러 쓴다는 답이 있었다. 구글은 Neon을 Antigravity뿐 아니라 유료 Gemini API와 Gemini 앱으로도 내놓았다.  다만 다른 하네스에서 부르면 구독 한도가 아니라 API 요금으로 따로 내야 한다.</p>
+<p>제공 문제도 있다. 11월 말부터 12월 초까지 구글 개발자 포럼에는 Pro 요금제인데 Neon이 안 보인다는 글이 올라왔다. 학생 플랜과 Ultra CLI 사례도 있었다.</p>
+<p>결제한 뒤에야 모델이 안 보이면 이미 늦다.</p>
+<h2>같은 하네스가 성능을 가른다</h2>
+<p>구글 발표에 따르면 Neon은 Artificial Analysis Coding Agent Index에서 1위였다. 높은 추론 설정에서 Terminal-Bench 4.1은 65.2%였다. 구글이 낸 수치이므로 독립 검증 전의 숫자로 읽어야 한다.</p>
+<p>눈에 띄는 대목은 따로 있다. 같은 모델이 SWE-sweep에서 기본 미니 하네스일 때 12.8%였고 Antigravity 안에서는 39.0%였다. 하네스가 점수를 3배가량 바꾼다는 뜻이다. 방의 고민과 겹치는 대목이다. 클코에 맞춰 짠 지침·스킬·훅은 다른 모델로 옮기면 그대로 돌지 않는다. 모델만 바꾸면 성능이 따라온다고 기대하기 어렵다.</p>
+<p>다행히 이전 도구는 있다. <code>agy plugin import gemini</code>가 Gemini CLI의 확장, 스킬, 레거시 명령, MCP 서버 정의를 플러그인으로 바꿔 준다. GEMINI.md와 AGENTS.md도 수정 없이 읽는다. 클코 전용 설정은 이 명령 대상이 아니므로 옮기는 비용은 직접 어림해야 한다.</p>
+<p>Orchestrator 기능은 갈아타기 부담을 줄일 수 있다. Neon을 계획 담당으로 두고 Hydrogen이 실행하게 하는 조합이다. 계획 담당에는 Claude Opus 5.5, 실행 담당에는 Claude Sonnet 5.5도 지정할 수 있다. 클로드를 완전히 버리지 않고 섞어 쓰는 경로다.</p>
+<h2>Ultra는 한도의 문제다</h2>
+<p>미국 가격 기준으로 Pro는 월 19.99달러, Ultra 5x는 99.99달러, Ultra 20x는 199.99달러다. Pro·Ultra의 한도는 5시간 단위로 갱신되며 주간 상한이 걸린다. 무제한 요금제는 없고 AI 크레딧은 초과분을 메우는 용도다.</p>
+<p>배수 표기도 주의해야 한다. 20x는 Gemini 앱 기준 표기이고 Antigravity에는 &quot;더 높은&quot;, &quot;가장 높은&quot; 한도라고만 적혀 있다는 지적이 있다. Pro에서 한도가 부족해 Ultra를 고민한다면 Antigravity에서 실제로 몇 시간을 쓸 수 있는지 먼저 재 보는 편이 안전하다.</p>
+<h2>GPT를 버릴 이유가 약해진 지점</h2>
+<p>GPT 쪽 사정도 바뀌었다. OpenAI 도움말에 따르면 GPT-6 Astra는 Plus 요금제에서 일반 채팅이 아니라 ChatGPT Work와 Codex에서 쓴다. Pro 요금제는 채팅까지 포함한다.</p>
+<p>써본 사람들 사이에서는 Astra를 자료 조사와 판단, 결과물 제작이 이어지는 긴 작업에 맞는 모델로 본다. 성능 차이보다 같은 구독료로 얼마나 쓸 수 있느냐가 갈아타기를 가른다는 반응도 있다. 클로드 새 모델의 답이 길어졌다는 불만과 맞물려 모델 하나를 고정하기보다 일에 따라 바꿔 써 보자는 분위기가 보인다.</p>
+<p>Plus의 Astra 한도는 제한적이다. OpenAI는 Work와 Codex에서 5시간당 5~45건으로 추정한다. 고정 상한이 아니라 추정치이고 주간 한도도 따로 걸린다.</p>
+<p>그래서 &quot;GPT를 버리고 옮긴다&quot;는 질문은 &quot;무엇을 어디에 맡기냐&quot;로 바뀐다.</p>
+<p>이미 제미나이 Pro가 있다면 GPT 구독을 끊기 전에 Neon을 Pro 플랜 안에서 일주일 돌려 보는 방법이 있다. 같은 작업을 현재 하네스와 agy에서 각각 시켜 수정 횟수를 비교하면 된다. 클로드 다음 모델을 기다린다는 의견도 같은 시험이 끝난 뒤에 판단해도 늦지 않다.</p>
+<p>남는 질문은 하나다. 지금 쓰는 하네스는 모델을 바꿔도 같은 결과를 내는가, 아니면 한 모델에만 맞춰져 있는가.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Antigravity CLI</span><span class="chip">agy</span><span class="chip">Gemini 4 Neon</span><span class="chip">GPT-6 Astra</span><span class="chip">AI 코딩 에이전트</span><span class="chip">하네스</span><span class="chip">Google AI Ultra</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://botmonster.com/coding/gemini-cli-dead-migrate-antigravity-cli-2026/" rel="nofollow noopener">https://botmonster.com/coding/gemini-cli-dead-migrate-antigravity-cli-2026/</a></li><li><a href="https://byteiota.com/antigravity-cli-gemini-successor/" rel="nofollow noopener">https://byteiota.com/antigravity-cli-gemini-successor/</a></li><li><a href="https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/" rel="nofollow noopener">https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/</a></li><li><a href="https://discuss.ai.google.dev/t/gemini-4-neon-and-orchestrator-neon-are-now-available-in-google-antigravity/202301" rel="nofollow noopener">https://discuss.ai.google.dev/t/gemini-4-neon-and-orchestrator-neon-are-now-avai</a></li><li><a href="https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt" rel="nofollow noopener">https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt</a></li><li><a href="https://antigravity.google/blog/changes-to-antigravity-plans/" rel="nofollow noopener">https://antigravity.google/blog/changes-to-antigravity-plans/</a></li><li><a href="https://costgoat.com/pricing/antigravity" rel="nofollow noopener">https://costgoat.com/pricing/antigravity</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>agy(Antigravity CLI)는 무엇인가요?</h2><p class="sum">구글이 Gemini CLI를 대체해 내놓은 터미널 기반 코딩 에이전트입니다. Go로 만든 바이너리이고 Gemini와 Claude, gpt-oss 모델을 고를 수 있습니다.</p></article><article class="dcard"><div class="t">Q</div><h2>Gemini 4 Neon은 누가 쓸 수 있나요?</h2><p class="sum">Antigravity의 데스크톱 앱, CLI, IDE 확장에서 유료 Google AI Pro와 Ultra 구독자에게 배포됐습니다. 일부 구독자가 모델이 보이지 않는다고 보고한 포럼 글이 있습니다.</p></article><article class="dcard"><div class="t">Q</div><h2>ChatGPT Plus에서 GPT-6 Astra를 쓸 수 있나요?</h2><p class="sum">OpenAI 도움말 기준으로 Plus는 ChatGPT Work와 Codex에서 쓸 수 있고 일반 채팅에서는 쓸 수 없습니다. 한도는 제한적입니다.</p></article><article class="dcard"><div class="t">Q</div><h2>Gemini CLI 설정을 agy로 옮길 수 있나요?</h2><p class="sum"><code>agy plugin import gemini</code>로 확장, 스킬, 레거시 명령, MCP 서버 정의를 플러그인으로 변환합니다. GEMINI.md와 AGENTS.md는 그대로 읽습니다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-09-0900.html">2026-12-09 12-08 18:38~12-09 08:44</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
