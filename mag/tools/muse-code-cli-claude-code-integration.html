@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse와 Muse Code는 다른 제품, Claude Code에서 연동하는 법 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="Meta의 Muse와 Muse Code는 계정·요금·토큰이 따로다. Muse Code 설치와 인증, Claude Code에서 muse exec를 MCP로 부르는 방법, 한계를 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/tools/muse-code-cli-claude-code-integration.html">
+<meta property="og:title" content="Muse와 Muse Code는 다른 제품, Claude Code에서 연동하는 법">
+<meta property="og:description" content="Meta의 Muse와 Muse Code는 계정·요금·토큰이 따로다. Muse Code 설치와 인증, Claude Code에서 muse exec를 MCP로 부르는 방법, 한계를 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/tools/muse-code-cli-claude-code-integration.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Muse와 Muse Code는 다른 제품, Claude Code에서 연동하는 법", "description": "Meta의 Muse와 Muse Code는 계정·요금·토큰이 따로다. Muse Code 설치와 인증, Claude Code에서 muse exec를 MCP로 부르는 방법, 한계를 정리했다.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/tools/muse-code-cli-claude-code-integration.html"}, "articleSection": "도구·라이브러리", "keywords": "Muse Code, Meta Muse, Claude Code, MCP, 터미널 코딩 에이전트, muse exec, Muse 초대 코드", "image": "https://chat.axwith.com/mag/hero/muse-code-cli-claude-code-integration.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Muse 초대 코드로 받은 토큰을 Muse Code CLI에서 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓸 수 없다. 초대 보너스 토큰은 muse.ai 소비자 앱 계정에 붙는다. Muse Code는 Meta Model API 계정으로 구독하며 계정과 결제가 따로다."}}, {"@type": "Question", "name": "Muse Code는 어떻게 설치하나요?", "acceptedAnswer": {"@type": "Answer", "text": "macOS·Linux는 `curl -fsSL https://dev.meta.ai/install.sh | bash`, Windows는 PowerShell에서 `irm https://dev.meta.ai/install.ps1 | iex`를 실행한다. 이후 `muse`로 로그인하고 `muse init`으로 프로젝트를 초기화한다."}}, {"@type": "Question", "name": "Claude Code에서 Muse Code를 호출할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 연동은 문서에서 확인되지 않지만 `muse exec`를 MCP로 감싼 커뮤니티 프로젝트 muse-mcp가 있다. `claude --plugin-dir`로 불러 쓰며 먼저 muse CLI에 로그인해 두어야 한다. 실시간 토론이 아니라 한 턴씩 위임하는 방식이다."}}, {"@type": "Question", "name": "Muse Code는 CLAUDE.md를 읽나요?", "acceptedAnswer": {"@type": "Answer", "text": "AGENTS.md를 읽고 없으면 CLAUDE.md로 대체한다는 정리가 있다. 다만 이는 커뮤니티·가이드 정보라 사용 중인 버전에서 확인하는 편이 좋다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/muse-code-cli-claude-code-integration.webp" alt="Muse와 Muse Code는 다른 제품, Claude Code에서 연동하는 법" loading="eager">
+<header>
+  <span class="catchip c-tool">도구·라이브러리</span>
+  <h1>Muse와 Muse Code는 다른 제품, Claude Code에서 연동하는 법</h1>
+  <p class="sub">초대 코드로 받는 토큰은 터미널 에이전트에 쓸 수 없다. 두 제품의 구분과 Claude Code에서 Muse Code를 호출하는 방법.</p>
+  <div class="meta"><span>2026-12-13</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>오픈채팅방에서는 Muse 초대 코드가 여러 개 오갔다. 이어서 &quot;Muse를 CLI로 쓸 수 있나, Claude Code에서 Muse와 의견을 주고받을 수 있나&quot;라는 질문이 올라왔다. 답은 나오지 않았다. 질문에 답하려면 먼저 Muse가 하나가 아니라는 점부터 짚어야 한다. 이 글은 두 제품의 차이, 터미널에서 쓰는 순서, Claude Code에서 Muse Code를 부르는 방법을 다룬다.</p>
+<h2>초대 코드가 가리키는 Muse는 소비자용 앱이다</h2>
+<p>Meta는 이름이 같은 제품 두 개를 따로 운영한다. 하나는 muse.ai와 모바일 앱으로 쓰는 개인용 AI 에이전트다. 주문을 대신 넣거나 최저가를 찾아 주는 식의 일상 자동화가 용도다.</p>
+<p>초대 코드는 이쪽 이야기다.</p>
+<p>Muse 공식 계정 발표에 따르면 친구를 최대 20명 초대할 수 있다. 가입해 코드를 입력하면 양쪽이 각각 10억 토큰을 받는다. 코드는 가입 후 48시간 안에 입력해야 한다는 안내가 여러 가이드에 공통으로 나온다.</p>
+<p>다른 하나는 Muse Code다. Meta가 8월 5일 베타로 내놓은 터미널 코딩 에이전트이며 Muse Spark 1.2 모델과 함께 공개됐다.</p>
+<p>두 제품은 계정과 결제도 다르다. Meta 문서와 가격 정리 글을 종합하면 Muse Code는 Meta Model API 계정에서 구독한다. 소비자 앱의 초대 보너스 토큰은 Muse Code 요금에 쓸 수 없다. 두 제품 모두 Power, Maximum이라는 플랜 이름을 쓰지만 가격이 다르다. 헷갈리기 쉬운 지점이다.</p>
+<h2>Muse Code를 터미널에서 쓰는 순서</h2>
+<p>그러면 방의 첫 질문, CLI로 쓸 수 있느냐에는 &quot;된다&quot;가 답이다. 단, 그 대상은 Muse Code다. 공식 문서(dev.meta.ai)의 절차는 이렇다.</p>
+<ol><li>macOS·Linux는 <code>curl -fsSL https://dev.meta.ai/install.sh | bash</code>, Windows는 PowerShell에서 <code>irm https://dev.meta.ai/install.ps1 | iex</code>를 실행한다. <code>muse --version</code>으로 확인한다.</li><li><code>muse</code>를 실행하고 첫 실행 때 브라우저 로그인이나 API 키 중 하나를 고른다.</li><li>프로젝트 폴더에서 <code>muse init</code>을 돌리면 지침 파일이 만들어진다. 한 가이드는 AGENTS.md가 세션 시작 때 로드된다고 적었다.</li><li>한 번에 끝나는 작업은 <code>muse exec &quot;작업 내용&quot;</code>으로 돌린다. 스크립트와 CI용 헤드리스 모드다.</li></ol>
+<p>CI 같은 비대화형 환경에서는 <code>META_API_KEY</code> 환경변수를 쓴다.</p>
+<p>요금은 월 5·15·50·200달러의 정액제 네 단계다. 추가로 만든 API 키는 토큰 단위 종량제로 청구된다. CI에서 <code>META_API_KEY</code>를 쓰면 이 종량제에 해당한다는 정리도 있다. 승인 절차와 OS 샌드박스는 기본으로 켜져 있다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/muse-code-cli-claude-code-integration.webp" alt="" loading="lazy"><h2>Claude Code에서 Muse Code를 부르는 방법</h2>
+<p>두 번째 질문은 Claude Code 안에서 Muse와 의견을 주고받을 수 있느냐였다. 공식 기능으로 정해진 연동 경로는 문서에서 확인되지 않는다. 다만 <code>muse exec</code>가 단발 실행 명령이어서 셸로 부르는 방식은 가능하다. 커뮤니티 프로젝트가 이를 MCP로 감쌌다.</p>
+<p>대표적인 것이 gustavomunix의 muse-mcp다. Muse Code CLI의 <code>muse exec</code>를 stdio MCP 서버로 노출한다. 도구는 네 개다.</p>
+<ul><li><code>muse_exec</code>: 프롬프트 한 턴을 실행한다.</li><li><code>muse_status</code>: 버전, 로그인 상태, 사용 가능한 모델 ID를 알려 준다.</li><li><code>muse_resume</code>: 세션 ID로 이어서 질문한다.</li><li><code>muse_export</code>: 세션을 JSON 파일로 내보낸다.</li></ul>
+<p>설치는 저장소에서 <code>npm install</code>을 한 뒤 <code>claude --plugin-dir /절대경로/muse-mcp</code>로 Claude Code를 띄우는 방식이다. 마켓플레이스 설치는 아직 안 된다. 이 서버는 API 키를 다루지 않는다. <code>muse</code> CLI에 미리 로그인해 둬야 한다.</p>
+<p>입력은 <code>prompt</code>가 기본이고 <code>cwd</code>, <code>model</code>, <code>reasoning_effort</code>를 고를 수 있다. 출력은 <code>text</code>, <code>exit_code</code>, <code>session_id</code>다. 실패했다고 같은 작업을 다시 <code>muse_exec</code>로 보내지 말고 <code>muse_resume</code>으로 이어 가라는 것이 README의 안내다.</p>
+<p>같은 작성자의 muse-skills는 어떤 작업을 Muse에 넘길지 판단하는 스킬 두 개(muse-code, muse-orchestration)를 제공한다.</p>
+<h2>주고받는 대화가 아니라 위임에 가깝다</h2>
+<p>여기서 기대를 조정해야 한다. muse-mcp는 MVP라 부분 출력 스트리밍이 없다. 한 턴이 끝나야 결과가 돌아온다. 도구 브리지도 없어서 Muse는 자기 도구만 쓰고 Claude Code의 도구를 보지 못한다. 그러니 두 에이전트가 실시간으로 토론하는 그림은 아니다. 코드 리뷰를 맡기거나 가벼운 작업을 넘기고 결과를 받는 위임에 가깝다.</p>
+<p>기본값은 승인 비활성에 샌드박스 활성이다. <code>yolo</code> 옵션을 켜면 승인과 샌드박스 검사를 모두 건너뛴다. 외부 저장소를 만지게 할 때는 켜지 않는 편이 안전하다.</p>
+<p>반대 방향은 더 쉽다. Muse Code는 AGENTS.md를 읽고 없으면 CLAUDE.md로 대체한다는 정리가 있다. <code>muse mcp add</code>로 MCP 서버를 등록할 수 있고 <code>muse skills import --from claude</code>로 기존 Claude 스킬을 가져올 수 있다. 기존 Claude Code 환경을 크게 고치지 않고 Muse Code를 옆에 둘 수 있다.</p>
+<h2>주력으로 바꿀 이유와 보조로 쓸 이유</h2>
+<p>비교 글들의 평가는 비슷하다. Composio 점수표는 Claude Code 7, Muse Code 4에 무승부 둘이다. Terminal-Bench 4.0 공개 순위에서는 Opus 5를 쓴 Claude Code가 51.8%로 한때 1위에 올랐다. 다만 이런 글 상당수가 업체·콘텐츠 마케팅 블로그라 수치는 참고용이다.</p>
+<p>Muse Code의 강점으로는 가격이 꼽힌다. 한 테스트에서는 풀 리퀘스트 222건을 5분 안에 10센트로 검토했다고 한다. 써본 사람들 사이에서는 주력 에이전트는 그대로 두고 보조 도구로 붙이는 쪽이 많다는 분위기다.</p>
+<p>정액제와 종량제가 갈리는 점은 독자에게 실익이 된다. 구독 한도 안에서는 정액이라 부담이 작다. CI에서 키로 돌리는 순간 종량제로 넘어간다. 자동화에 붙이기 전에 어느 요금이 적용되는지 확인해야 한다.</p>
+<p>초대 코드로 받은 10억 토큰은 이 CLI와 무관하다. 소비자용 앱을 써 볼 때만 쓸 수 있다.</p>
+<p>남는 질문은 Claude Code에서 부른 Muse가 어느 정도 일을 맡아도 되느냐다. 한 턴짜리 위임의 결과를 Claude Code가 다시 검증하는 비용까지 합쳐 따져 봐야 한다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Muse Code</span><span class="chip">Meta Muse</span><span class="chip">Claude Code</span><span class="chip">MCP</span><span class="chip">터미널 코딩 에이전트</span><span class="chip">muse exec</span><span class="chip">Muse 초대 코드</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://techcrunch.com/2026/08/05/meta-launches-muse-code-an-ai-agent-for-large-code-bases/" rel="nofollow noopener">https://techcrunch.com/2026/08/05/meta-launches-muse-code-an-ai-agent-for-large-</a></li><li><a href="https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2" rel="nofollow noopener">https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2</a></li><li><a href="https://dev.meta.ai/docs/muse-code.md" rel="nofollow noopener">https://dev.meta.ai/docs/muse-code.md</a></li><li><a href="https://dev.meta.ai/docs/muse-code/subscriptions" rel="nofollow noopener">https://dev.meta.ai/docs/muse-code/subscriptions</a></li><li><a href="https://github.com/gustavomunix/muse-mcp" rel="nofollow noopener">https://github.com/gustavomunix/muse-mcp</a></li><li><a href="https://github.com/gustavomunix/muse-skills" rel="nofollow noopener">https://github.com/gustavomunix/muse-skills</a></li><li><a href="https://github.com/steipete/CodexBar/issues/3797" rel="nofollow noopener">https://github.com/steipete/CodexBar/issues/3797</a></li><li><a href="https://composio.dev/content/muse-code-vs-claude-code" rel="nofollow noopener">https://composio.dev/content/muse-code-vs-claude-code</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>Muse 초대 코드로 받은 토큰을 Muse Code CLI에서 쓸 수 있나요?</h2><p class="sum">쓸 수 없다. 초대 보너스 토큰은 muse.ai 소비자 앱 계정에 붙는다. Muse Code는 Meta Model API 계정으로 구독하며 계정과 결제가 따로다.</p></article><article class="dcard"><div class="t">Q</div><h2>Muse Code는 어떻게 설치하나요?</h2><p class="sum">macOS·Linux는 <code>curl -fsSL https://dev.meta.ai/install.sh | bash</code>, Windows는 PowerShell에서 <code>irm https://dev.meta.ai/install.ps1 | iex</code>를 실행한다. 이후 <code>muse</code>로 로그인하고 <code>muse init</code>으로 프로젝트를 초기화한다.</p></article><article class="dcard"><div class="t">Q</div><h2>Claude Code에서 Muse Code를 호출할 수 있나요?</h2><p class="sum">공식 연동은 문서에서 확인되지 않지만 <code>muse exec</code>를 MCP로 감싼 커뮤니티 프로젝트 muse-mcp가 있다. <code>claude --plugin-dir</code>로 불러 쓰며 먼저 muse CLI에 로그인해 두어야 한다. 실시간 토론이 아니라 한 턴씩 위임하는 방식이다.</p></article><article class="dcard"><div class="t">Q</div><h2>Muse Code는 CLAUDE.md를 읽나요?</h2><p class="sum">AGENTS.md를 읽고 없으면 CLAUDE.md로 대체한다는 정리가 있다. 다만 이는 커뮤니티·가이드 정보라 사용 중인 버전에서 확인하는 편이 좋다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="vibe-sunsang-claude-code-score.html">바이브선생, 클로드코드 대화 로그로 AI 협업 실력 점수 매기기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kiro-claude-codex-workflow.html">키로(Kiro) 실사용기: 클로드·코덱스와 병행 조합은?</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="ai-slop-style-cloning-tools.html">AI 슬롭체를 넘어서려는 클로드 코드 문체 복제 도구들</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="ai-tax-invoice-automation-bolta-popbill.html">세금계산서, AI에게 말로 시키는 시대: 볼타 vs 팝빌</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="claude-code-account-switch-tools.html">클로드코드 한도 걸릴 때 계정 갈아타는 멀티 계정 스위치 도구들</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-12-1800.html">2026-12-12 12-12 08:52~16:53</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
