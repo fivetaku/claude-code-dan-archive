@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 AI 톡톡박사, 딥시크·챗GPT와 비교하면 어떨까 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="모두의 AI(톡톡박사·에이닷올·이음큐브)가 출시되자 딥시크·챗GPT와 비교가 이어졌다. 성능 논란, 한국 번호 조건, 쓸 만한 용도를 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/modu-ai-toktokbaksa-vs-deepseek-chatgpt.html">
+<meta property="og:title" content="모두의 AI 톡톡박사, 딥시크·챗GPT와 비교하면 어떨까">
+<meta property="og:description" content="모두의 AI(톡톡박사·에이닷올·이음큐브)가 출시되자 딥시크·챗GPT와 비교가 이어졌다. 성능 논란, 한국 번호 조건, 쓸 만한 용도를 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/modu-ai-toktokbaksa-vs-deepseek-chatgpt.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "모두의 AI 톡톡박사, 딥시크·챗GPT와 비교하면 어떨까", "description": "모두의 AI(톡톡박사·에이닷올·이음큐브)가 출시되자 딥시크·챗GPT와 비교가 이어졌다. 성능 논란, 한국 번호 조건, 쓸 만한 용도를 정리했다.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/modu-ai-toktokbaksa-vs-deepseek-chatgpt.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "모두의 AI, 톡톡박사, 에이닷올, 이음큐브, 딥시크, 챗GPT 비교, 국산 AI", "image": "https://chat.axwith.com/mag/hero/modu-ai-toktokbaksa-vs-deepseek-chatgpt.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "모두의 AI는 한국 전화번호 없이 쓸 수 있나?", "acceptedAnswer": {"@type": "Answer", "text": "단순 질의응답은 1532-1000 전화로 가입 없이 가능하다고 안내됐다. 개인화 메모리나 증명서 발급 같은 기능은 가입과 본인인증이 필요하다. 해외 번호 사용자의 이용 여부는 확인되지 않았다."}}, {"@type": "Question", "name": "톡톡박사와 챗GPT 중 어느 쪽이 성능이 좋은가?", "acceptedAnswer": {"@type": "Answer", "text": "3사는 챗GPT 무료판의 90% 수준이라고 밝혔고 카카오는 코딩·이미지 생성은 떨어진다고 설명했다. 방에서도 도식화 설명은 챗GPT가 낫다는 평이 있었다."}}, {"@type": "Question", "name": "모두의 AI는 완전 무료인가?", "acceptedAnswer": {"@type": "Answer", "text": "AI 서비스 자체는 무료로 출시됐다. 기차표 같은 구매 비용은 별도이고 일부 특화 서비스는 향후 유료화될 수 있다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/modu-ai-toktokbaksa-vs-deepseek-chatgpt.webp" alt="모두의 AI 톡톡박사, 딥시크·챗GPT와 비교하면 어떨까" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>모두의 AI 톡톡박사, 딥시크·챗GPT와 비교하면 어떨까</h1>
+  <p class="sub">12월 15일 출시된 모두의 AI를 무료 딥시크, 챗GPT와 같은 질문으로 견줘 본 반응과 공개된 사실을 함께 짚었다</p>
+  <div class="meta"><span>2026-12-16</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>2026년 12월 15일 오전 10시, 과기정통부와 카카오·SK텔레콤·KT가 함께 내놓은 &#x27;모두의 AI&#x27;가 문을 열었다. 출시 직후 커뮤니티에서는 곧바로 비교가 시작됐다. 딥시크가 무료인데 굳이 이걸 쓸 이유가 있느냐는 질문이었다. 이 기사는 그 질문에 답한다. 공개된 사실과 직접 써 본 사람들의 반응을 나란히 놓는다.</p>
+<h2>모두의 AI는 하나가 아니라 세 서비스다</h2>
+<p>별도 앱이 있는 게 아니다. 같은 이름 아래 세 회사의 서비스가 묶여 있고, 모두 국산 AI 모델을 쓴다.</p>
+<ul><li><strong>카카오 톡톡박사</strong>: 카카오톡 탭에서 들어가 메시지처럼 대화한다. PC 웹과 음성 모드도 있다.</li><li><strong>SKT 에이닷올</strong>: 앱 없이 전화나 문자(1532-1000)로 쓴다. 공공 증명서 발급과 KTX 예매를 지원한다.</li><li><strong>KT 이음큐브</strong>: TV와 전화(100번)로 쓴다. 화면의 QR코드로 스마트폰에서 답을 이어 볼 수 있다.</li></ul>
+<p>출시 당일에는 접속이 몰려 일부 서비스가 느려졌다는 반응이 있었다. 그래서 웹에서 톡톡박사를 열어 본 사람이 많았다.</p>
+<h2>성능은 챗GPT 무료판의 90%라는 주장</h2>
+<p>성능 설명부터 엇갈린다. 3사는 자사 모델이 챗GPT 무료 버전의 90% 수준이라고 밝혔다. 배경훈 부총리는 외산 유료 버전의 90% 이상이라고 말해 온도차가 났다. 네이트 뉴스가 이 차이를 짚었다.</p>
+<p>카카오는 코딩과 이미지 생성 같은 일부 영역은 떨어지지만 생활 서비스에서는 경쟁력이 있다고 설명했다. 글로벌이코노믹은 접근성은 높였지만 기존 AI를 대체하기엔 아쉽다고 평가했다. 사주 풀이를 요청하자 세 서비스 중 톡톡박사만 답을 내놨다는 보도도 있었다.</p>
+<p>범용 성능으로 무료 챗GPT와 겨룰 서비스는 아니라는 시각이 많다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/modu-ai-toktokbaksa-vs-deepseek-chatgpt.webp" alt="" loading="lazy"><h2>같은 질문으로 겨뤄 보니</h2>
+<p>방에서는 톡톡박사, 딥시크, 챗GPT에 같은 질문을 던지는 대결이 벌어졌다. 도식화해서 설명하는 과제는 챗GPT가 압도적이라는 평이 나왔고, 딥시크는 답변 말투가 달라졌다는 의견이 있었다. 전체적으로는 방 사람들의 기대 수준에 못 미친다는 분위기였다.</p>
+<p>한 참여자는 RAG, 곧 검색 결과를 붙여 답하는 구조가 빠진 점이 아쉽다고 했다. 다만 출시 당일 써 본 이들 중에는 어제 시장 지표를 비교적 정확히 답하더라는 반응도 있었다. 뉴스나 블로그 글을 모아 답하는 것으로 보인다는 관찰이었다. 그 때문에 글을 쓴 시점에 따라 세부 수치가 어긋나는 일도 있었다고 한다.</p>
+<p>실제로 없는 제품을 물어 환각을 시험해 보는 방식도 나왔다. 최신 정보에 강해 보여도 출처는 한 번 더 확인해야 한다.</p>
+<p>모델 자기 인식을 묻는 실험도 있었다. 최신 클로드 모델이 무엇이냐고 묻자 3.5라고 답했다는 후기다. 모델은 학습 시점까지의 지식만 안다. 한 번의 답으로 우열을 가리기는 어렵다.</p>
+<h2>한국 번호가 없으면 어디까지 쓸 수 있나</h2>
+<p>아이 교육용으로 써 보려던 한 참여자는 한국 번호가 필요해서 어렵다고 아쉬워했다. 공개된 조건을 보면 사정이 조금 다르다. 단순 질의응답은 통신사와 관계없이 1532-1000 전화로 앱 설치나 회원가입 없이 가능하다고 안내됐고, 톡톡박사는 카카오톡 이용자면 쓸 수 있다. 문제는 그다음이다.</p>
+<ul><li>개인화 메모리 같은 기능은 가입과 인증이 필요하다.</li><li>증명서 발급 같은 실제 처리는 본인인증을 직접 거쳐야 한다.</li><li>AI가 대신 전화를 거는 기능은 초기에 SKT 가입자에게 먼저 열린다.</li><li>LG유플러스와 함께하는 톡톡박사 전화 이용은 2027년 2월 예정이다.</li></ul>
+<p>한국 번호와 카카오 계정이 없는 사용자에게 문턱은 실제로 높다. 외국인이나 연령 제한 여부는 이번 조사에서 확인하지 못했다.</p>
+<h2>딥시크가 무료인데 쓸 이유가 있나</h2>
+<p>딥시크도 웹과 앱에서 무료다. 오픈웨이트 모델을 내려받아 직접 서버에서 돌릴 수도 있다. 비용과 로컬 실행이 최우선이면 딥시크가 유리하다는 비교 글이 있고, 글쓰기·번역·코딩 같은 범용 작업에는 챗GPT가 검증된 선택지로 꼽힌다.</p>
+<p>모두의 AI는 목적이 다르다. 공공행정과 생활서비스 연계, 디지털 취약계층의 접근성 개선에 초점을 둔다. 증명서 79종 발급, KTX 예매, 한글 문서 편집이 그 예다.</p>
+<p>코딩이나 도식화, 긴 분석을 하는 개인 개발자라면 지금은 기존 도구가 낫다는 의견이 우세했다. 반대로 부모님이 증명서 발급이나 기차표 예매 같은 생활 업무를 쉽게 처리하게 하고 싶다면 이쪽이 맞다.</p>
+<p>한 가지 짚을 점이 있다. 서비스가 무료라는 말이지, 기차표 값까지 무료라는 뜻은 아니다. 일부 특화 서비스는 나중에 유료가 될 수 있다.</p>
+<p>방에서 나온 질문 자체가 비교 기준을 잘못 잡았을 수 있다. 같은 시험지로 채점하면 모두의 AI는 불리하다. 앞으로 지켜볼 것은 점수보다 개인화 기능을 열었을 때 정확도와 개인정보 처리가 어떻게 되느냐다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">모두의 AI</span><span class="chip">톡톡박사</span><span class="chip">에이닷올</span><span class="chip">이음큐브</span><span class="chip">딥시크</span><span class="chip">챗GPT 비교</span><span class="chip">국산 AI</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://wikidocs.net/blog/@insightbridge/39310/" rel="nofollow noopener">https://wikidocs.net/blog/@insightbridge/39310/</a></li><li><a href="https://www.g-enews.com/article/IT-Science/2026/12/202612141258371173d7a510102_1" rel="nofollow noopener">https://www.g-enews.com/article/IT-Science/2026/12/202612141258371173d7a510102_1</a></li><li><a href="https://m.news.nate.com/view/20261214n28934" rel="nofollow noopener">https://m.news.nate.com/view/20261214n28934</a></li><li><a href="https://m.news.nate.com/view/20261216n00237" rel="nofollow noopener">https://m.news.nate.com/view/20261216n00237</a></li><li><a href="https://www.plateer.com/ko/board/contents/view/%EB%94%A5%EC%8B%9C%ED%81%AC-R1-vs-%EC%B1%97GPT--%EC%B0%A8%EC%9D%B4%EC%A0%90-%EA%B0%95%EC%A0%90-%EA%B7%B8%EB%A6%AC%EA%B3%A0-%EC%83%88%EB%A1%9C%EC%9A%B4-%ED%9D%90%EB%A6%84" rel="nofollow noopener">https://www.plateer.com/ko/board/contents/view/%EB%94%A5%EC%8B%9C%ED%81%AC-R1-vs</a></li><li><a href="https://www.segye.com/newsView/20261215501872" rel="nofollow noopener">https://www.segye.com/newsView/20261215501872</a></li><li><a href="https://news.sktelecom.com/233980" rel="nofollow noopener">https://news.sktelecom.com/233980</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>모두의 AI는 한국 전화번호 없이 쓸 수 있나?</h2><p class="sum">단순 질의응답은 1532-1000 전화로 가입 없이 가능하다고 안내됐다. 개인화 메모리나 증명서 발급 같은 기능은 가입과 본인인증이 필요하다. 해외 번호 사용자의 이용 여부는 확인되지 않았다.</p></article><article class="dcard"><div class="t">Q</div><h2>톡톡박사와 챗GPT 중 어느 쪽이 성능이 좋은가?</h2><p class="sum">3사는 챗GPT 무료판의 90% 수준이라고 밝혔고 카카오는 코딩·이미지 생성은 떨어진다고 설명했다. 방에서도 도식화 설명은 챗GPT가 낫다는 평이 있었다.</p></article><article class="dcard"><div class="t">Q</div><h2>모두의 AI는 완전 무료인가?</h2><p class="sum">AI 서비스 자체는 무료로 출시됐다. 기차표 같은 구매 비용은 별도이고 일부 특화 서비스는 향후 유료화될 수 있다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-15-1800.html">2026-12-15 12-15 10:02~17:46</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
