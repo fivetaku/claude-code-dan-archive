@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 세이프가드 차단, 계정마다 다르고 세션은 버려야 하는 이유 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="Claude Code에서 Usage Policy 세이프가드에 걸렸을 때 원인, 계정별 차이, 막힌 세션을 버리고 메모로 이어가는 핸드오프 방법을 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/troubleshooting/claude-code-safeguard-block-session.html">
+<meta property="og:title" content="Claude Code 세이프가드 차단, 계정마다 다르고 세션은 버려야 하는 이유">
+<meta property="og:description" content="Claude Code에서 Usage Policy 세이프가드에 걸렸을 때 원인, 계정별 차이, 막힌 세션을 버리고 메모로 이어가는 핸드오프 방법을 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/troubleshooting/claude-code-safeguard-block-session.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code 세이프가드 차단, 계정마다 다르고 세션은 버려야 하는 이유", "description": "Claude Code에서 Usage Policy 세이프가드에 걸렸을 때 원인, 계정별 차이, 막힌 세션을 버리고 메모로 이어가는 핸드오프 방법을 정리했다.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/troubleshooting/claude-code-safeguard-block-session.html"}, "articleSection": "질문·트러블슈팅", "keywords": "Claude Code, 세이프가드, Usage Policy, bio 분류기, 세션 관리, 핸드오프, Constitutional Classifiers", "image": "https://chat.axwith.com/mag/hero/claude-code-safeguard-block-session.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Code에서 Usage Policy 위반 메시지가 뜨면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "안내문대로 새 세션에서 표현을 바꾸거나 /model로 모델을 바꿔 본다. 앞선 파일이나 검색 결과가 원인이면 그 내용을 컨텍스트에서 덜어내면 풀리기도 한다."}}, {"@type": "Question", "name": "한번 걸린 세션을 계속 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이슈 보고에서는 한번 걸린 뒤 단순 질문까지 거절된 사례가 있었고, 새 세션으로 옮겨서 풀린 경우가 많았다. 메모를 남기고 새 세션으로 이어가는 편이 낫다."}}, {"@type": "Question", "name": "세이프가드 오탐은 바이오 작업에서만 생기나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니다. 바이오 내용이 없는 CNC 코딩이나 base64 파일 비교 작업에서도 보고됐다. 사이버 분류기 오탐도 따로 있다."}}, {"@type": "Question", "name": "세션 교체용 메모에는 무엇을 적나요?", "acceptedAnswer": {"@type": "Answer", "text": "결정과 그 이유, 버린 접근, 남은 질문, 검증 방법, 다음 할 일을 적는다. 토큰이나 개인정보는 넣지 않는다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/claude-code-safeguard-block-session.webp" alt="Claude Code 세이프가드 차단, 계정마다 다르고 세션은 버려야 하는 이유" loading="eager">
+<header>
+  <span class="catchip c-ask">질문·트러블슈팅</span>
+  <h1>Claude Code 세이프가드 차단, 계정마다 다르고 세션은 버려야 하는 이유</h1>
+  <p class="sub">같은 프롬프트가 개인 계정에선 막히고 회사 계정에선 통과한다. 바이오 분류기 오탐과 막힌 세션을 복구하는 현실적인 방법을 조사했다.</p>
+  <div class="meta"><span>2026-12-16</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>같은 프롬프트를 넣었는데 개인 계정에서는 세이프가드에 걸리고 회사 계정에서는 멀쩡히 돌아갔다는 제보가 커뮤니티에 올라왔다. 반대로 회사 계정이 더 자주 걸렸다는 사람도 있었다. 막힌 분야는 바이오였다. 이 기사는 왜 계정마다 결과가 다른지, 한번 막힌 세션을 어떻게 다뤄야 하는지에 답한다.</p>
+<h2>세이프가드는 어떻게 동작하나</h2>
+<p>Anthropic은 2025년 5월 Claude Opus 4를 내놓으면서 ASL-3 보호 조치를 켰다. 핵심은 Constitutional Classifiers 기반의 실시간 분류기다. 입력과 출력을 모두 감시해 생물·화학 무기 지원에 해당하는 좁은 범위의 정보를 막는다. 특히 무기를 만들려는 사람이 이어 붙일 법한 긴 질문 사슬을 잡도록 설계됐다.</p>
+<p>의도적으로 넓게 잡은 장치라 오탐이 생긴다. Anthropic의 ASL-3 배포 보고서는 정당한 사용자가 분류기에 막힐 수 있다고 인정하고, 직접 심사한 일부 사용자에게는 분류기 예외를 둔다고 밝힌다. Constitutional Classifiers 연구에서도 화학 테스트에서 모델 거절 없이 분류기만 추가로 막은 질의가 3.4%였다.</p>
+<p>Claude Code가 내는 안내문도 같다. 요청이 Usage Policy를 위반하는 것으로 보인다며 새 세션에서 표현을 바꾸거나 모델을 바꿔 보라고 한다.</p>
+<h2>같은 프롬프트, 다른 결과</h2>
+<p>방에서는 계정 차이일 수 있다는 의견이 나왔다. 개인 계정만 걸렸다는 쪽과 회사 계정이 더 걸렸다는 쪽이 모두 있었다. 방향이 엇갈린다는 점이 중요하다. 한쪽 계정이 일관되게 유리하다면 계정 등급 탓이라고 말할 수 있다. 양방향 보고가 섞여 있으면 계정보다 그 세션에 쌓인 내용이 원인일 가능성이 커진다.</p>
+<p>공개된 Claude Code GitHub 이슈도 이 방향을 가리킨다. 한 보고자는 세션이 길어지면서 전문 용어 밀도가 쌓여 분류기가 반응하는 것 같다고 추정했다. 다만 이는 사용자의 추정이고 Anthropic이 확인한 내용은 아니다.</p>
+<p>계정별 설정이나 모델 차이를 따져 볼 만한 단서도 있다. 한 이슈에서는 Opus 5로 바꾼 뒤 모든 메시지가 [bio] 플래그로 거절됐고, Sonnet 5로 되돌리자 같은 세션에서 풀렸다. 계정마다 기본 모델이나 라우팅이 다르면 결과가 갈릴 수 있다. 방에서도 오퍼스 계열이 막힌다는 이야기가 나왔다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/claude-code-safeguard-block-session.webp" alt="" loading="lazy"><h2>바이오가 아니어도 걸린다</h2>
+<p>오탐은 생명과학 작업에만 생기지 않는다. GitHub 이슈에는 바이오 내용이 전혀 없는 CNC·HMI 코딩 세션이 막힌 사례가 있다. 거절된 메시지는 독일어로 &quot;그래, 시작해&quot;라는 한 줄이었다.</p>
+<p>base64 파일 비교 작업에서 [bio] 플래그가 뜬 보고도 있다. 작성자는 바이너리 비교나 인코딩·디코딩이 들어가는 작업이 모두 위험할 수 있다고 의심했다. 식물 유전자 형질전환 연구, 세균 유전체학, 농업 생물안전 데이터처럼 정당한 연구가 반복해서 막혔다는 보고도 있다.</p>
+<p>방에서 나온 &quot;바이오는 원래 쉽지 않다&quot;는 말은 그래서 절반만 맞다. 분야 자체가 민감한 건 사실이지만, 민감한 분야 밖의 작업도 걸린다.</p>
+<h2>한번 걸린 세션은 버린다</h2>
+<p>이 문제에서 실무적으로 가장 중요한 대목이다. 이슈 보고를 보면 세션이 한번 걸린 뒤에는 단순한 후속 질문까지 거절되는 일이 있었다. 복구된 사례는 새 세션을 열거나 모델을 바꾼 경우였다. 한 안내 글은 파일이나 검색 결과처럼 앞선 내용이 원인이면 그 부분을 컨텍스트에서 덜어내는 것만으로 풀릴 수 있다고 설명한다.</p>
+<p>방에서 공유된 팁도 같은 결론이었다. 걸린 세션은 살리려 하지 말고 버린다. 그 대신 평소에 메모를 남기게 하고, 세션을 주기적으로 갈아치운다. 경험담을 낸 사람은 이 방식이 가장 낫다고 했다.</p>
+<p>새 세션이 항상 안전한 것은 아니다. 특정 버전에서 새 세션에서도 거의 모든 메시지가 [bio]로 걸렸다는 보고와, 새 세션 첫 동작이던 /security-review가 사이버 분류기에 막힌 보고가 따로 있다. 세션 교체는 만능이 아니고 가장 값싼 1차 조치다.</p>
+<h2>메모로 이어가는 방법</h2>
+<p>세션을 자주 갈아치우려면 이어받을 문서가 있어야 한다. 컨텍스트 관리 가이드들이 공통으로 권하는 방식은 핸드오프 파일이다. 컨텍스트가 가득 차기 전에, 아직 맥락을 가진 세션에게 &quot;아무것도 모르는 새 세션이 읽을 글&quot;이라는 전제로 메모를 쓰게 한다.</p>
+<ul><li>담을 것은 내린 결정, 버린 경로, 남은 질문, 검증 방법, 다음 할 일이다.</li><li>새 세션은 /clear 뒤 <code>@HANDOFF.md 3단계부터 이어서</code> 식으로 시작한다.</li><li>핸드오프는 활성 작업 하나당 현재본 하나만 둔다.</li><li>토큰·개인 메시지·고객 데이터는 넣지 않는다.</li></ul>
+<p>SitePoint 가이드는 컨텍스트 90%가 아니라 60%에서 손을 쓰라고 권한다. 한 개발자는 38%를 기준으로 삼는다고 밝혔다. 오탐이 터진 뒤에 메모를 쓰게 하면 이미 늦을 수 있다. 막힌 세션은 그 메모조차 쓰지 못하기 때문이다.</p>
+<p>한계도 있다. 새 세션은 무슨 일이 있었는지는 읽지만 왜 그렇게 했는지의 배경은 물려받지 못한다. 그래서 결정의 이유를 메모에 적는 편이 낫다.</p>
+<h2>사용량 한도와 계정 선택</h2>
+<p>방에서는 회사 계정이 토큰을 다 써서 금요일에야 리셋되고 개인 계정은 사용량이 남아 있다는 상황도 함께 나왔다. 막혔을 때 다른 계정으로 우회하고 싶은 유혹이 여기서 생긴다.</p>
+<p>세이프가드 때문에 막힌 요청은 계정을 바꿔 돌파하는 대상이 아니다. 정당한 연구라면 Anthropic이 안내하는 예외 신청이나 검증 프로그램 쪽이 맞는 경로다. 사이버 오탐에는 Cyber Verification Program이라는 별도 신청 경로가 있다. 한 보도형 해설은 생명과학 연구자를 위한 초대제 검증 프로그램이 있다고 전하는데, 이쪽은 확인이 덜 된 2차 자료다.</p>
+<p>공식 신고 경로가 막다른 길이라는 불만도 이슈에 올라와 있다. 신고 방법을 검색하다 분류기에 걸렸다는 사람도 있다. 현재로선 요청 ID를 기록해 두고, 막힌 세션을 버리고, 핸드오프 메모로 이어가는 것이 가장 확실한 대응이다.</p>
+<p>계정마다 결과가 다르다는 제보는 앞으로도 계속 나올 것이다. 분류기가 무엇을 근거로 한 세션을 위험하다고 판단하는지는 공개되지 않았으므로, 독자가 통제할 수 있는 것은 세션의 길이와 메모 습관뿐이다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Claude Code</span><span class="chip">세이프가드</span><span class="chip">Usage Policy</span><span class="chip">bio 분류기</span><span class="chip">세션 관리</span><span class="chip">핸드오프</span><span class="chip">Constitutional Classifiers</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://www.anthropic.com/asl3-deployment-safeguards" rel="nofollow noopener">https://www.anthropic.com/asl3-deployment-safeguards</a></li><li><a href="https://www.anthropic.com/research/constitutional-classifiers" rel="nofollow noopener">https://www.anthropic.com/research/constitutional-classifiers</a></li><li><a href="https://arxiv.org/pdf/2501.18837" rel="nofollow noopener">https://arxiv.org/pdf/2501.18837</a></li><li><a href="https://github.com/anthropics/claude-code/issues/75668" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/75668</a></li><li><a href="https://github.com/anthropics/claude-code/issues/88425" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/88425</a></li><li><a href="https://github.com/anthropics/claude-code/issues/112806" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/112806</a></li><li><a href="https://github.com/anthropics/claude-code/issues/68791" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/68791</a></li><li><a href="https://github.com/anthropics/claude-code/issues/63751" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/63751</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>Claude Code에서 Usage Policy 위반 메시지가 뜨면 어떻게 하나요?</h2><p class="sum">안내문대로 새 세션에서 표현을 바꾸거나 /model로 모델을 바꿔 본다. 앞선 파일이나 검색 결과가 원인이면 그 내용을 컨텍스트에서 덜어내면 풀리기도 한다.</p></article><article class="dcard"><div class="t">Q</div><h2>한번 걸린 세션을 계속 써도 되나요?</h2><p class="sum">이슈 보고에서는 한번 걸린 뒤 단순 질문까지 거절된 사례가 있었고, 새 세션으로 옮겨서 풀린 경우가 많았다. 메모를 남기고 새 세션으로 이어가는 편이 낫다.</p></article><article class="dcard"><div class="t">Q</div><h2>세이프가드 오탐은 바이오 작업에서만 생기나요?</h2><p class="sum">아니다. 바이오 내용이 없는 CNC 코딩이나 base64 파일 비교 작업에서도 보고됐다. 사이버 분류기 오탐도 따로 있다.</p></article><article class="dcard"><div class="t">Q</div><h2>세션 교체용 메모에는 무엇을 적나요?</h2><p class="sum">결정과 그 이유, 버린 접근, 남은 질문, 검증 방법, 다음 할 일을 적는다. 토큰이나 개인정보는 넣지 않는다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="claude-code-delete-quarantine.html">클로드코드 파일 삭제 사고와 &#x27;격리&#x27; 방어법이 뜨는 이유</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="mcp-vs-api-internal-data.html">매출 DB에 MCP까지 필요할까: 오버엔지니어링과 보안의 경계선</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="coupang-smartstore-crawl-block.html">쿠팡·스마트스토어 크롤링 차단, AI 에이전트는 어떻게 뚫나</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="claude-code-cache-bug-usage.html">클로드코드 토큰이 순식간에 사라진 이유, 캐싱 버그의 전말</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="claude-code-beginner-automation-guide.html">챗지피티처럼 쓰던 클로드, 이제 자동화 에이전트로: 클로드코드 입문법</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-16-1330.html">2026-12-16 12-16 10:20~13:05</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
