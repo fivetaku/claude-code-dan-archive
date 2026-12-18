@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닷쫀쿠 막혔나: 닷 하위 에이전트에서 6.3 아스트라 호출이 거절된 이유 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="닷쫀쿠는 OpenAI 닷의 하위 에이전트로 모델 사용량을 아낀다는 은어다. 6.3 아스트라 호출이 거절된 경위와 공식 사용량 규칙, 약관 위험을 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/dots-subagent-astra-usage-limit.html">
+<meta property="og:title" content="닷쫀쿠 막혔나: 닷 하위 에이전트에서 6.3 아스트라 호출이 거절된 이유">
+<meta property="og:description" content="닷쫀쿠는 OpenAI 닷의 하위 에이전트로 모델 사용량을 아낀다는 은어다. 6.3 아스트라 호출이 거절된 경위와 공식 사용량 규칙, 약관 위험을 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/dots-subagent-astra-usage-limit.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "닷쫀쿠 막혔나: 닷 하위 에이전트에서 6.3 아스트라 호출이 거절된 이유", "description": "닷쫀쿠는 OpenAI 닷의 하위 에이전트로 모델 사용량을 아낀다는 은어다. 6.3 아스트라 호출이 거절된 경위와 공식 사용량 규칙, 약관 위험을 정리했다.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/dots-subagent-astra-usage-limit.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "닷쫀쿠, OpenAI 닷, Dots, GPT-6.3 아스트라, 코덱스 사용량, 하위 에이전트, ChatGPT 사용량 한도", "image": "https://chat.axwith.com/mag/hero/dots-subagent-astra-usage-limit.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "닷쫀쿠가 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI의 상시형 에이전트 닷(Dots)을 거쳐 모델 사용량을 아끼는 방법을 가리키는 은어다. 닷 안에서 상위 모델을 하위 에이전트로 부르면 한도에 안 잡힌다는 소문에서 나왔다. 공식 혜택으로 확인된 방식은 아니다."}}, {"@type": "Question", "name": "닷에서 6.3 아스트라가 정말 막혔나요?", "acceptedAnswer": {"@type": "Answer", "text": "12월 17일 codex 저장소 이슈에 닷의 6.3 아스트라 하위 에이전트 실행이 거절되고 6.2 아스트라 울트라만 응답한다는 보고가 올라왔다. 원인과 정책 여부에 대한 OpenAI의 공식 설명은 아직 없다."}}, {"@type": "Question", "name": "닷이 시작한 작업도 사용량에 잡히나요?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI 안내에 따르면 닷과의 대화는 챗GPT 한도에 안 잡히지만, 닷이 챗GPT 워크나 코덱스에서 시작한 작업은 해당 제품의 한도를 쓴다. 하위 에이전트 작업의 집계 방식은 이슈에서 확인을 요청한 상태다."}}, {"@type": "Question", "name": "사용량 우회를 하면 계정이 정지되나요?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI 약관은 속도·사용량 제한 우회를 금지하고, 도움말은 약관 위반 시 계정이 닫힐 수 있다고 안내한다. 닷쫀쿠로 정지된 확정 사례는 확인하지 못했다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/dots-subagent-astra-usage-limit.webp" alt="닷쫀쿠 막혔나: 닷 하위 에이전트에서 6.3 아스트라 호출이 거절된 이유" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>닷쫀쿠 막혔나: 닷 하위 에이전트에서 6.3 아스트라 호출이 거절된 이유</h1>
+  <p class="sub">OpenAI 닷에서 6.3 아스트라 호출이 막히고 6.2만 남았다. 사용량 계산 규칙과 약관 위험, 성능 차이를 확인했다.</p>
+  <div class="meta"><span>2026-12-19</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>12월 중순부터 AI 커뮤니티에서 &#x27;닷쫀쿠가 막혔다&#x27;는 말이 돌았다. 닷쫀쿠는 OpenAI의 상시형 에이전트 닷(Dots)을 거쳐 모델 사용량을 아끼는 방법을 부르는 은어다. 닷이 6.3 아스트라를 호출하지 못하고 6.2 계열만 응답한다는 보고가 이어졌다. 이 글은 무엇이 바뀌었는지, 6.2로 돌려도 되는지, 그 길이 애초에 안전했는지를 확인한다.</p>
+<h2>무엇이 막혔나: 6.3 아스트라 호출만 거절된다</h2>
+<p>닷은 OpenAI가 9월 29일 DevDay에서 공개한 에이전트다. 닷마다 OpenAI가 운영하는 클라우드 컴퓨터와 브라우저가 붙고, 사용자가 자리를 비워도 일을 이어 간다.</p>
+<p>OpenAI의 codex 저장소에는 12월 17일자 이슈가 올라와 있다. 닷이 만드는 하위 에이전트에서 6.3 아스트라 실행은 거절되는데 6.2 아스트라 울트라는 여전히 답을 돌려준다는 내용이다. 같은 계정에서 코덱스로 직접 6.3 아스트라를 부르면 된다는 보고도 있다. 모델 목록에는 6.3이 그대로 남아 있다.</p>
+<p>방에서도 같은 소식이 올라왔다. 호출 가능한 모델이 6.2 맥스까지로 줄었고, 6.2로 돌리면 사용량이 아직 닳지 않는다는 말이 나왔다. 다만 &#x27;6.2 맥스&#x27;라는 이름이 공식 문서에 있는지는 확인하지 못했다. 공식 문서에서 확인되는 건 추론 강도 단계의 &#x27;max&#x27;와 6.2 아스트라 계열 모델이다.</p>
+<p>원인은 공식 발표가 없다. 닷 내부 구성요소가 6.3을 지원하지 않는 이전 버전으로 내려갔다는 추측만 돈다. 이슈에도 OpenAI 측 답변은 없고 자동 분류 라벨만 붙어 있다.</p>
+<h2>왜 사용량이 안 닳는다고 했나</h2>
+<p>공식 규칙부터 보자. OpenAI 안내에 따르면 닷과 나누는 대화는 챗GPT 사용량 한도에 잡히지 않는다. 닷이 챗GPT 워크나 코덱스에서 시작한 작업은 해당 제품의 한도를 쓴다. 출시 후 한 달 동안은 닷 사용량을 요금제 한도에서 빼 주는 혜택도 있었다.</p>
+<p>이 틈에서 소문이 나왔다. 닷 안에서 상위 모델을 하위 에이전트로 부르면 한도에 안 잡힌다는 이야기다. 경제 분석 매체 FourWeekMBA는 비슷한 &#x27;무제한&#x27; 주장을 검증했다. 엔가젯 보도를 근거로 닷이 시작한 작업은 기존 한도에 합산된다고 결론 냈다.</p>
+<p>12월 17일 이슈의 작성자도 신중하다. 서버 사용량 데이터가 없는 커뮤니티 관찰이라고 전제하고, 하위 에이전트 작업이 의도대로 집계되는지 확인해 달라고 요청했다. 의도된 동작이면 FAQ에 어떤 한도가 적용되는지 적어 달라는 요구다. 이 이슈에는 아직 답이 달리지 않았다.</p>
+<p>사용량이 안 닳는 게 혜택인지 집계 누락인지는 OpenAI만 안다. 지금 확인되는 건 &#x27;닳지 않는 것처럼 보인다&#x27;는 관찰뿐이다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/dots-subagent-astra-usage-limit.webp" alt="" loading="lazy"><h2>6.2로 돌리면 성능이 확연히 떨어진다는 평가</h2>
+<p>방에서는 6.2로 돌리면 차이가 확연하다는 의견이 많았다. 막히기 전부터 6.3을 닷으로 돌려도 기대만큼 안 나온다는 후기가 있었다. 한 해설 글은 원인으로 세 가지를 추정한다. 닷에서 리더, 워커로 넘어가는 동안 맥락이 줄어든다는 점, 실제 구동 모델을 확인할 수 없다는 점, 몰리는 경로의 속도 저하 가능성이다. 이 추정은 검증된 사실이 아니다.</p>
+<p>사용량 쪽 사정도 얽혀 있다. 11월 26일 OpenAI의 티보 소티아우는 6.2 출시 때 청구 오류로 아스트라와 솔 사용량이 잘못 할인됐다고 밝혔다. 수정 후 아스트라는 한도에 40% 빨리, 솔은 25% 빨리 닿는다.</p>
+<p>공식 도움말은 한도가 메시지 수가 아니라 작업량과 추론 강도에 따라 닳는다고 설명한다. 클라우드 작업은 로컬보다 더 쓸 수 있고 아스트라는 솔보다 작업당 비용이 큰 편이다.  모델 이름보다 강도를 조절하는 쪽이 정직한 절약법이다.</p>
+<h2>우회로에 걸려 있는 약관 위험</h2>
+<p>한도를 피하는 경로는 약관과 부딪힌다. OpenAI 서비스 약관은 속도·사용량 제한을 우회하는 행위를 금지한다. 개인용 이용약관도 올해 1월 1일 시행분부터 속도 제한과 보호 조치의 우회를 금지한다. OpenAI 도움말에는 약관을 어기면 계정이 닫힐 수 있다고 적혀 있다.</p>
+<p>닷쫀쿠를 소개한 한 해설 글도 막히면 프로 계정이 통째로 날아갈 수 있다고 경고한다. 업무용 메인 계정에는 쓰지 말라는 조언이 붙고, 닷에 관리자 권한이나 넓은 PC 접근을 주는 것도 별도의 보안 위험이라고 한다. 세팅해 준다며 계정이나 결제 정보를 요구하는 제안은 사기로 보라는 말도 있다.</p>
+<p>다만 실제 정지 사례는 확인하지 못했다. 위험은 약관 문구에서 나오는 것이지 보고된 처분에서 나온 게 아니다. 방에는 챗쫀쿠를 쓰다 쫓겨날까 봐 클로드로 옮겼다는 경험담이 있었다. 이 판단은 개인의 위험 회피일 뿐 실제 제재가 있었다는 증거는 아니다.</p>
+<h2>한도가 걱정되는 개인 개발자가 쓸 수 있는 조건</h2>
+<p>이 글에는 닷쫀쿠를 따라 하는 절차를 싣지 않는다. 공개된 글에도 단계별 설정은 없고 지금은 호출 자체가 거절된다. 막힌 뒤에 가능한 것은 공식 범위 안의 조정이다.</p>
+<ul><li>설정 &gt; 사용량에서 어떤 한도에 닿았는지 본다. 코덱스 CLI에서는 /status로 남은 양을 본다.</li><li>플러스와 비즈니스 스탠더드는 5시간 창과 주간 창을 모두 통과해야 쓴다. 프로 100·200·500과 비즈니스 프리미엄은 주간 허용량만 본다.</li><li>챗GPT 워크와 코덱스는 같은 허용량을 함께 쓴다.</li><li>가벼운 작업은 낮은 추론 강도로, 큰 작업만 높은 강도로 나눈다.</li></ul>
+<p>닷이 작업을 맡기는 하위 에이전트의 한도 집계가 이슈의 요청대로 정리되면 6.3 호출이 돌아올지도 모른다. 그때 &#x27;공식 혜택&#x27;으로 못 박힐지 집계 누락으로 막힐지가 남은 질문이다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">닷쫀쿠</span><span class="chip">OpenAI 닷</span><span class="chip">Dots</span><span class="chip">GPT-6.3 아스트라</span><span class="chip">코덱스 사용량</span><span class="chip">하위 에이전트</span><span class="chip">ChatGPT 사용량 한도</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://github.com/openai/codex/issues/68977" rel="nofollow noopener">https://github.com/openai/codex/issues/68977</a></li><li><a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-chatgpt-and-codex" rel="nofollow noopener">https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-</a></li><li><a href="https://aidalda.com/post/10" rel="nofollow noopener">https://aidalda.com/post/10</a></li><li><a href="https://fourweekmba.com/ai-unlimited-gpt-6-2-via-dots-for-plus-users-post-checked/" rel="nofollow noopener">https://fourweekmba.com/ai-unlimited-gpt-6-2-via-dots-for-plus-users-post-checke</a></li><li><a href="https://thenewstack.io/openai-dots-codex-usage/" rel="nofollow noopener">https://thenewstack.io/openai-dots-codex-usage/</a></li><li><a href="https://openai.com/policies/services-agreement/" rel="nofollow noopener">https://openai.com/policies/services-agreement/</a></li><li><a href="https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures" rel="nofollow noopener">https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-susp</a></li><li><a href="https://smartscope.blog/en/blog/openai-dots-regional-availability-2026/" rel="nofollow noopener">https://smartscope.blog/en/blog/openai-dots-regional-availability-2026/</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>닷쫀쿠가 무슨 뜻인가요?</h2><p class="sum">OpenAI의 상시형 에이전트 닷(Dots)을 거쳐 모델 사용량을 아끼는 방법을 가리키는 은어다. 닷 안에서 상위 모델을 하위 에이전트로 부르면 한도에 안 잡힌다는 소문에서 나왔다. 공식 혜택으로 확인된 방식은 아니다.</p></article><article class="dcard"><div class="t">Q</div><h2>닷에서 6.3 아스트라가 정말 막혔나요?</h2><p class="sum">12월 17일 codex 저장소 이슈에 닷의 6.3 아스트라 하위 에이전트 실행이 거절되고 6.2 아스트라 울트라만 응답한다는 보고가 올라왔다. 원인과 정책 여부에 대한 OpenAI의 공식 설명은 아직 없다.</p></article><article class="dcard"><div class="t">Q</div><h2>닷이 시작한 작업도 사용량에 잡히나요?</h2><p class="sum">OpenAI 안내에 따르면 닷과의 대화는 챗GPT 한도에 안 잡히지만, 닷이 챗GPT 워크나 코덱스에서 시작한 작업은 해당 제품의 한도를 쓴다. 하위 에이전트 작업의 집계 방식은 이슈에서 확인을 요청한 상태다.</p></article><article class="dcard"><div class="t">Q</div><h2>사용량 우회를 하면 계정이 정지되나요?</h2><p class="sum">OpenAI 약관은 속도·사용량 제한 우회를 금지하고, 도움말은 약관 위반 시 계정이 닫힐 수 있다고 안내한다. 닷쫀쿠로 정지된 확정 사례는 확인하지 못했다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-18-1800.html">2026-12-18 12-18 13:34~17:47</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
