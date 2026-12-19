@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 헬륨 vs 네온: 서브에이전트로 쓸 때 토큰·비용 차이 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="Gemini Helium(헬륨)은 Neon보다 가격이 절반이고 출력 토큰을 40% 넘게 줄였다. 서브에이전트 설정법, 멀티모달, 환각률 약점까지 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/gemini-helium-vs-neon-subagent.html">
+<meta property="og:title" content="Gemini 헬륨 vs 네온: 서브에이전트로 쓸 때 토큰·비용 차이">
+<meta property="og:description" content="Gemini Helium(헬륨)은 Neon보다 가격이 절반이고 출력 토큰을 40% 넘게 줄였다. 서브에이전트 설정법, 멀티모달, 환각률 약점까지 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/gemini-helium-vs-neon-subagent.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gemini 헬륨 vs 네온: 서브에이전트로 쓸 때 토큰·비용 차이", "description": "Gemini Helium(헬륨)은 Neon보다 가격이 절반이고 출력 토큰을 40% 넘게 줄였다. 서브에이전트 설정법, 멀티모달, 환각률 약점까지 정리했다.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/gemini-helium-vs-neon-subagent.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "Gemini Helium, 제미나이 헬륨, Gemini 4 Neon, 서브에이전트, 토큰 절감, Antigravity, AI 모델 비교", "image": "https://chat.axwith.com/mag/hero/gemini-helium-vs-neon-subagent.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Gemini 헬륨과 네온의 가격 차이는 얼마인가?", "acceptedAnswer": {"@type": "Answer", "text": "헬륨은 100만 토큰당 입력 1.50달러, 출력 7.50달러이고 네온은 3달러와 15달러다. 헬륨 가격은 전작 하이드로젠과 같다. 출력 단가에는 추론 토큰이 포함된다."}}, {"@type": "Question", "name": "헬륨이 토큰을 40% 덜 쓴다는 말은 사실인가?", "acceptedAnswer": {"@type": "Answer", "text": "구글 발표에 따르면 헬륨의 기본 설정이 하이드로젠 최고 설정과 같은 점수를 내면서 출력 토큰을 40% 넘게 덜 쓴다. 모든 작업에 적용되는 절감률이 아니라 이 비교 조건에서의 수치다."}}, {"@type": "Question", "name": "헬륨은 서브에이전트용 모델인가?", "acceptedAnswer": {"@type": "Answer", "text": "구글 안내가 그렇게 권한다. 네온이나 카본이 계획을 세우고 헬륨이 조사·파일 검색·코드 작성을 병렬로 실행하는 구조다. `previous_interaction_id`로 두 모델을 한 세션에 묶는다."}}, {"@type": "Question", "name": "헬륨의 약점은 무엇인가?", "acceptedAnswer": {"@type": "Answer", "text": "Artificial Analysis의 AA-Omniscience에서 xhigh 환각률이 하이드로젠의 8%에서 18%로 올랐다. 일부 터미널 코딩 평가에서는 다른 모델에 뒤졌고, 출력은 텍스트뿐이다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/gemini-helium-vs-neon-subagent.webp" alt="Gemini 헬륨 vs 네온: 서브에이전트로 쓸 때 토큰·비용 차이" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>Gemini 헬륨 vs 네온: 서브에이전트로 쓸 때 토큰·비용 차이</h1>
+  <p class="sub">구글이 12월 18일 공개한 Gemini Helium은 네온 밑에서 일하는 실행용 모델이다. 가격·속도·토큰 절감, 약점까지 수치로 확인했다.</p>
+  <div class="meta"><span>2026-12-19</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>구글이 12월 18일 Gemini Helium(헬륨)을 내놓자 개발자 커뮤니티에서 같은 질문이 나왔다. 네온과 얼마나 다르냐는 것이다. 후기는 빠르고 토큰이 덜 든다는 쪽이었지만 확인된 수치를 붙인 사람은 없었다.</p>
+<p>이 기사는 헬륨이 네온과 어떻게 역할이 갈리는지, 그 차이가 수치로는 어디까지 확인되는지를 따라간다.</p>
+<h2>헬륨은 네온을 대체하지 않고 네온 밑에서 일한다</h2>
+<p>구글의 설계는 분업이다. 더 큰 모델인 Gemini 4 Neon이 계획을 세우면 헬륨 여러 개가 조사·파일 검색·코드 작성을 병렬로 맡는다.  헬륨은 서브에이전트용이라는 의견이 있었는데 구글 설명과 맞는다.</p>
+<p>구글 클라우드 안내에 따르면 복잡한 설계 작업, 깊은 조사, 까다로운 디버깅은 여전히 네온이나 카본의 몫이다. 헬륨은 계획이 정해진 뒤 실행하는 자리에 놓인다.</p>
+<h2>가격은 네온의 절반, 출력 토큰은 40% 넘게 줄었다</h2>
+<p>단가부터 보면 헬륨은 100만 토큰당 입력 1.50달러, 출력 7.50달러다. 네온은 3달러와 15달러다. 전작 하이드로젠과 헬륨의 단가는 같다. 컨텍스트 창은 100만 토큰이다.</p>
+<p>토큰이 약 40% 줄었다는 체감은 구글 발표와 겹친다. 다만 조건이 있다.</p>
+<p>헬륨의 기본 설정(high)이 하이드로젠의 최고 설정(xhigh)과 같은 점수를 내면서 출력 토큰을 40% 넘게 덜 쓴다는 뜻이다. 모든 작업에서 40%가 줄어든다는 말이 아니다.</p>
+<p>독립 평가 기관 Artificial Analysis는 헬륨 xhigh에 지능 지수 55점을 줬다. 클로드 Opus 5.5와 같은 점수이고 작업당 비용은 3.80달러로 Opus 5.5의 11.99달러보다 낮았다. 구글은 일부 코딩 작업에서 비용이 20~30% 줄고 코딩 한 턴이 최대 2배 빠르다고 밝혔다. 이 수치는 구글 내부 테스트다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/gemini-helium-vs-neon-subagent.webp" alt="" loading="lazy"><h2>네온과 직접 붙인 테스트: 빠르고 싸지만 정확도는 갈리지 않았다</h2>
+<p>네온과 헬륨을 같은 문제로 비교한 개발자 테스트가 하나 있다. 구글 지디이(GDE) 글에서 헬륨은 수학 문제 30개(AIME 2025)를 가장 낮은 추론 설정으로 풀어 29개를 맞혔고 네온은 30개를 맞혔다. 글쓴이는 이 정도 차이가 통계적으로 의미 없다고 봤다. 함수 호출 벤치마크에서는 네온이 근소하게 앞섰다. 헬륨은 0.9650, 네온은 0.9750이다.</p>
+<p>속도와 비용은 달랐다.</p>
+<p>문제당 중앙값이 헬륨 최저 설정에서 9.2초, 네온 low에서 30.7초였다. 두 벤치마크를 합친 비용도 헬륨이 약 4분의 1이었다. 헬륨을 high로 올리면 30문제를 모두 맞혔고 비용은 네온 low의 0.83배였다.</p>
+<p>이 테스트는 모델·설정마다 한 번씩만 돌렸고 코딩이나 에이전트 작업은 재지 않았다. 헬륨이 네온을 앞섰다는 말이 방에서 나왔지만 이 결과로 뒷받침되지는 않는다. 확인된 건 정확도가 비슷한 구간에서 헬륨이 싸고 빠르다는 점까지다.</p>
+<h2>서브에이전트로 붙이는 순서</h2>
+<p>방에서는 어떻게 붙이느냐보다 좋으냐 나쁘냐가 주로 오갔다. 구현 쪽은 안내 문서가 구체적이다.</p>
+<ol><li>모델 ID를 <code>gemini-helium</code>으로 바꾼다. 요청 스키마는 하이드로젠과 거의 같다.</li><li>계획 턴에는 <code>gemini-4-neon</code>(긴 검증은 카본)을, 실행 턴에는 <code>gemini-helium</code>을 쓴다. 두 모델은 <code>previous_interaction_id</code>로 한 세션에 묶는다.</li><li>서브에이전트의 추론 수준은 <code>generation_config</code>의 <code>thinking_level</code>로 high나 medium에 둔다. <code>minimal</code>은 API에서만 되고 Antigravity에는 없다.</li><li>PDF는 기본으로 페이지 이미지만 가므로 텍스트까지 보내려면 <code>content_layers</code>에 <code>page_image</code>와 <code>page_text</code>를 함께 넣는다.</li></ol>
+<p>구글의 Antigravity 시연에서는 네온이 3D 게임에 헬륨 테스터 25개를 동시에 띄워 버그를 찾고 고친 뒤 다시 검증했다. 네온 계획에 헬륨 병렬 실행을 붙이는 방식의 실제 예다.</p>
+<h2>멀티모달은 입력까지, 3D 모델링은 코드로 나온다</h2>
+<p>헬륨이 멀티모달이 되는 소넷 같다는 평이 있었다. 사실관계는 이렇다. 입력은 텍스트·이미지·영상·오디오·문서(PDF, 오피스)를 받는다. 출력은 텍스트뿐이다. 이미지·오디오 생성, Live API, 튜닝은 지원하지 않는다.</p>
+<p>구글이 공개한 비교표에서 헬륨은 멀티모달 평가 MKA에서 52.0%의 소넷 5.5를 넘어 53.8%를 냈다. 터미널 코딩 평가 Terminal-Bench 4.1에서는 소넷 5.5가 앞섰다. 비교 대상을 구글이 골랐다는 점은 감안해야 한다.</p>
+<p>아침에 헬륨으로 3D 모델링을 해봤다는 글도 있었다. 출력이 텍스트라서 3D 결과물은 Three.js 같은 코드 형태로 나온다. 써본 사람들 사이에서는 속도는 인상적이지만 시각적 완성도와 복잡한 상호작용에서는 벤치마크 점수만큼 따라오지 않는다는 반응도 있다.</p>
+<h2>환각률이 올랐다는 점은 알고 써야 한다</h2>
+<p>극찬과 함께 짚어야 할 수치가 하나 있다. Artificial Analysis의 AA-Omniscience에서 xhigh 환각률이 하이드로젠의 8%에서 18%로 올랐다. 정확도도 50%에서 56%로 올랐지만 틀릴 땐 모른다고 하는 대신 지어내는 비율이 커졌다. minimal에서는 환각률이 59%까지 나온다. 이 지표는 벤치마크 한정이고 일상 오류율은 아니다.</p>
+<p>말도 잘하고 기억력도 좋다는 호평이 방에 있었다. 그런데 환각률이 높은 모델은 말이 매끄러울수록 틀린 부분을 알아채기 어렵다. 서브에이전트가 낸 결과를 네온이나 사람이 검증하는 단계가 빠지면 이 약점이 그대로 새어 나간다.</p>
+<p>이름 문제도 있다. 개발자들 사이에서는 원소 이름만으로는 모델의 크기와 세대를 알 수 없다는 불만이 나온다. 헬륨이 하이드로젠 뒤에 나왔지만 네온 위가 아니라는 사실도 이름에서는 읽히지 않는다.</p>
+<p>소규모 팀이 따져볼 지점은 분명하다. 같은 일을 헬륨에 내려 단가를 절반으로, 출력 토큰을 더 줄일 수 있다. 그 대가로 검증 턴을 어디에 둘지를 설계에 넣어야 한다. 계획과 검증은 네온에 두고 실행만 헬륨에 내리면 비용은 줄고 환각률 위험은 관리할 수 있다. 다만 실행 결과를 얼마나 다시 확인할지는 아직 아무도 수치로 답하지 못했다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Gemini Helium</span><span class="chip">제미나이 헬륨</span><span class="chip">Gemini 4 Neon</span><span class="chip">서브에이전트</span><span class="chip">토큰 절감</span><span class="chip">Antigravity</span><span class="chip">AI 모델 비교</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/" rel="nofollow noopener">https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-ev</a></li><li><a href="https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium" rel="nofollow noopener">https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium</a></li><li><a href="https://dev.to/gde/gemini-4-helium-against-neon-hydrogen-carbon-argon-flash-and-gemma-same-scores-smallest-bill-2o8l" rel="nofollow noopener">https://dev.to/gde/gemini-4-helium-against-neon-hydrogen-carbon-argon-flash-and-</a></li><li><a href="https://agentpedia.codes/blog/gemini-helium-guide" rel="nofollow noopener">https://agentpedia.codes/blog/gemini-helium-guide</a></li><li><a href="https://www.wikitree.co.kr/articles/1184575" rel="nofollow noopener">https://www.wikitree.co.kr/articles/1184575</a></li><li><a href="https://m.news.nate.com/view/20261219n00850" rel="nofollow noopener">https://m.news.nate.com/view/20261219n00850</a></li><li><a href="https://cryptobriefing.com/google-gemini-helium-matches-claude-opus-cost/" rel="nofollow noopener">https://cryptobriefing.com/google-gemini-helium-matches-claude-opus-cost/</a></li><li><a href="https://officechai.com/ai/gemini-helium-benchmarks/" rel="nofollow noopener">https://officechai.com/ai/gemini-helium-benchmarks/</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>Gemini 헬륨과 네온의 가격 차이는 얼마인가?</h2><p class="sum">헬륨은 100만 토큰당 입력 1.50달러, 출력 7.50달러이고 네온은 3달러와 15달러다. 헬륨 가격은 전작 하이드로젠과 같다. 출력 단가에는 추론 토큰이 포함된다.</p></article><article class="dcard"><div class="t">Q</div><h2>헬륨이 토큰을 40% 덜 쓴다는 말은 사실인가?</h2><p class="sum">구글 발표에 따르면 헬륨의 기본 설정이 하이드로젠 최고 설정과 같은 점수를 내면서 출력 토큰을 40% 넘게 덜 쓴다. 모든 작업에 적용되는 절감률이 아니라 이 비교 조건에서의 수치다.</p></article><article class="dcard"><div class="t">Q</div><h2>헬륨은 서브에이전트용 모델인가?</h2><p class="sum">구글 안내가 그렇게 권한다. 네온이나 카본이 계획을 세우고 헬륨이 조사·파일 검색·코드 작성을 병렬로 실행하는 구조다. <code>previous_interaction_id</code>로 두 모델을 한 세션에 묶는다.</p></article><article class="dcard"><div class="t">Q</div><h2>헬륨의 약점은 무엇인가?</h2><p class="sum">Artificial Analysis의 AA-Omniscience에서 xhigh 환각률이 하이드로젠의 8%에서 18%로 올랐다. 일부 터미널 코딩 평가에서는 다른 모델에 뒤졌고, 출력은 텍스트뿐이다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-19-0900.html">2026-12-19 12-18 17:57~12-19 08:46</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
