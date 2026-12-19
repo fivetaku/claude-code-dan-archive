@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클코단 2026 12월 20일 09:00 — 코덱스 한도 통합과 6.3 차감</title>
+<meta name="description" content="12월 20일 클코단 논의 요약 — 코덱스 한도 통합과 6.3 차감 · 코덱스 한도 리셋 기대 · 스카이다이브 윈도우 지원 · 코덱스 의사결정 이해도 조사">
+<link rel="canonical" href="https://chat.axwith.com/s/2026-12-20-0900.html">
+<meta property="og:title" content="12월 20일 클코단 논의 요약">
+<meta property="og:description" content="12월 20일 클코단 논의 요약 — 코덱스 한도 통합과 6.3 차감 · 코덱스 한도 리셋 기대 · 스카이다이브 윈도우 지원 · 코덱스 의사결정 이해도 조사">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/s/2026-12-20-0900.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "12월 20일 클코단 논의 요약", "description": "12월 20일 클코단 논의 요약 — 코덱스 한도 통합과 6.3 차감 · 코덱스 한도 리셋 기대 · 스카이다이브 윈도우 지원 · 코덱스 의사결정 이해도 조사", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "datePublished": "2026-12-20", "image": "https://chat.axwith.com/apple-touch-icon.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/s/2026-12-20-0900.html"}}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 타임라인 접기 — 그래프 띠 전체가 여는 버튼이다 (details, JS 없이 동작).
+   같은 컴포넌트를 요약 상세와 검색 결과 양쪽에 쓴다 — 스타일 갈림 방지(2026-09-07 오너). */
+.tlbox{margin:24px 0 0}
+.tlstrip{display:block;cursor:pointer;list-style:none;background:var(--surface);
+border:1px solid var(--line);border-radius:14px;padding:15px 18px 11px;box-shadow:var(--shadow)}
+.tlstrip::-webkit-details-marker{display:none}
+.tlstrip:hover{border-color:var(--accent)}
+.tshead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+font-size:12.5px;color:var(--muted)}
+.tshead b{font-size:15.5px;color:var(--ink);font-weight:750;letter-spacing:-.01em}
+.tshead b small{font-size:12px;font-weight:500;color:var(--muted)}
+.tshead span{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.tsbars{display:flex;align-items:flex-end;gap:2px;height:34px;margin:11px 0 7px}
+.tsb{flex:1;min-width:2px;background:var(--line);border-radius:2px;transition:opacity .12s}
+.tsb.on{background:var(--accent);opacity:.4}
+.tsb.peak{background:var(--accent);opacity:1}
+.tlstrip:hover .tsb.on{opacity:.6}
+.tstrip-foot,.tsfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;
+font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;color:var(--muted);
+font-variant-numeric:tabular-nums}
+.tspill{border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);
+border-radius:999px;padding:7px 17px;font-family:"Pretendard Variable","Pretendard",
+-apple-system,sans-serif;font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.tlbox[open] .tspill{background:var(--surface);color:var(--accent-deep)}
+.tlstrip:hover .tspill{filter:brightness(1.05)}
+@media(max-width:520px){.tsbars{height:26px}.tshead b{font-size:14px}
+.tsfoot{justify-content:center}.tsfoot .tsl,.tsfoot .tsr{display:none}}
+
+
+
+.wrap{max-width:900px;margin:0 auto;padding:36px 24px 88px}
+/* 전역 기본 링크 — _INDEX_CSS와 같은 바닥 스타일 (규칙 없는 컨텍스트의 보라 밑줄 방지) */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+header{margin:26px 0 8px}
+.eyebrow{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;font-weight:700;
+letter-spacing:.14em;color:var(--accent-deep);text-transform:uppercase}
+h1{font-size:clamp(26px,4.5vw,38px);font-weight:800;margin:8px 0 14px;letter-spacing:-.03em;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--muted)}
+.meta span{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.meta b{color:var(--ink);font-weight:700}
+.bonebox{position:relative;margin:44px -24px 0;padding:8px 24px;overflow-x:auto;
+-webkit-overflow-scrolling:touch}
+.bone{position:relative;min-width:880px;height:430px}
+/* 모바일에선 가로 스크롤인 걸 알 수 없어 잘린 카드가 오류처럼 보였다(2026-08-30 실측).
+   힌트 라벨 + 오른쪽 페이드로 "밀 수 있다"를 알린다. 높이도 화면에 맞게 줄인다. */
+.bonehint{display:none}
+@media(max-width:640px){
+.bonebox{margin-top:26px}
+.bone{height:340px}
+.bonewrap{position:relative}
+.bonewrap::after{content:"";position:absolute;right:0;top:0;bottom:0;width:40px;pointer-events:none;
+background:linear-gradient(90deg,transparent,var(--ground) 78%)}
+.bonehint{display:flex;align-items:center;gap:6px;margin:26px 0 -18px;
+font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.bonehint b{color:var(--accent-deep);font-weight:700}}
+.spine{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+.bar{position:absolute;bottom:50%;width:5px;border-radius:2px 2px 0 0;
+background:var(--line);opacity:.9}
+.bar.peak{background:var(--accent);opacity:1}
+.peaktag{position:absolute;transform:translateX(-50%);white-space:nowrap;
+font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;font-weight:700;
+color:var(--accent-deep);background:var(--surface);border:1px solid var(--line);
+border-radius:999px;padding:1px 7px}
+.lbl{position:absolute;top:calc(50% + 10px);transform:translateX(-50%);
+font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;color:var(--muted)}
+.rib{position:absolute;width:190px}
+.rib .stem{position:absolute;left:12px;width:2px;background:var(--line)}
+.rib.flip .stem{left:auto;right:12px}  /* 오른쪽 끝 카드는 왼쪽으로 펼치고 줄기는 시간 좌표 쪽에 */
+.rib.up{bottom:50%}
+.rib.up .stem{bottom:0;height:46px}
+.rib.dn{top:50%}
+.rib.dn .stem{top:0;height:46px}
+.ribcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;
+padding:11px 13px;box-shadow:var(--shadow)}
+.rib.up .ribcard{margin-bottom:46px}
+.rib.dn .ribcard{margin-top:46px}
+.ribcard .t{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10.5px;
+font-weight:700;color:var(--accent-deep);letter-spacing:.05em;margin-bottom:3px}
+.ribcard h3{margin:0;font-size:14px;font-weight:750;letter-spacing:-.01em}
+.details{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:44px}
+.dcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+padding:22px 24px;box-shadow:var(--shadow)}
+.dcard .t{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;font-weight:700;
+color:var(--accent-deep);letter-spacing:.06em}
+.dcard h2{margin:6px 0 8px;font-size:18px;font-weight:800;letter-spacing:-.015em}
+.dcard p.sum{margin:0 0 12px;font-size:13.5px}
+.dcard ul{margin:0;padding-left:17px;font-size:13px;color:var(--muted)}
+.dcard li{margin-bottom:6px}
+.dcard li::marker{color:var(--accent-deep)}
+.dcard a{color:var(--accent-deep);text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-all}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media(min-width:760px){
+  .meta{font-size:14px}
+  .dcard h2{font-size:20px}
+  .dcard p.sum{font-size:15.5px}
+  .dcard ul{font-size:14.5px}
+  .dcard .t{font-size:12px}
+  footer{font-size:13.5px}
+}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+/* B 강조형 (2026-09-01 확정) — 흰 카드는 본문에 묻혀 지나쳤다. 배경을 채우고 왼쪽 바를 굵게. */
+.joinbox{margin:30px 0 6px;padding:18px 20px;border:1px solid var(--line);
+border-left:5px solid var(--accent);border-radius:12px;background:var(--chip-bg)}
+.joinbox b{display:block;margin-bottom:4px}
+.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);
+border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a class="on" href="../"><b>요약</b><i> 대화</i></a><a href="../repos/"><b>레포</b><i> 공유된</i></a><a href="../weekly/"><b>주간</b><i> 정리</i></a><a href="../mag/"><b>매거진</b><i></i></a><a href="../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+
+<header>
+  <div class="eyebrow">GPTAKU BOT &middot; DIGEST</div>
+  <h1>12월 20일, 클코단에서 오간 이야기</h1>
+  <div class="meta">
+    <span><b>12-19 13:21~12-20 08:30</b></span>
+    <span>발화 <b>146</b></span>
+    <span>참여 <b>48</b>명</span>
+    <span>주제 <b>18</b>갈래</span>
+  </div>
+</header>
+
+<details class="tlbox"><summary class="tlstrip"><span class="tshead"><b>대화가 몰린 시각</b><span>146건 · 12-19 13:21~12-20 08:30</span></span><span class="tsbars"><i class="tsb on" style="height:30%" title="00:51~04:56 · 3건"></i><i class="tsb on" style="height:90%" title="06:53~07:48 · 9건"></i><i class="tsb on" style="height:60%" title="07:55~08:02 · 6건"></i><i class="tsb peak" style="height:100%" title="08:17~08:24 · 10건"></i><i class="tsb on" style="height:50%" title="08:25~13:21 · 5건"></i><i class="tsb on" style="height:80%" title="13:22~13:26 · 8건"></i><i class="tsb on" style="height:60%" title="13:29~13:37 · 6건"></i><i class="tsb on" style="height:90%" title="13:41~13:49 · 9건"></i><i class="tsb on" style="height:40%" title="13:51~13:59 · 4건"></i><i class="tsb on" style="height:30%" title="14:01~14:14 · 3건"></i><i class="tsb on" style="height:30%" title="14:23~14:25 · 3건"></i><i class="tsb on" style="height:60%" title="14:26~14:29 · 6건"></i><i class="tsb on" style="height:50%" title="14:45~15:02 · 5건"></i><i class="tsb on" style="height:40%" title="15:17~15:27 · 4건"></i><i class="tsb on" style="height:30%" title="16:24~16:45 · 3건"></i><i class="tsb on" style="height:30%" title="16:46~16:54 · 3건"></i><i class="tsb on" style="height:40%" title="17:16~18:03 · 4건"></i><i class="tsb on" style="height:40%" title="18:09~18:12 · 4건"></i><i class="tsb on" style="height:40%" title="18:22~19:06 · 4건"></i><i class="tsb on" style="height:30%" title="19:29~19:41 · 3건"></i><i class="tsb on" style="height:40%" title="19:42~19:45 · 4건"></i><i class="tsb on" style="height:30%" title="19:48~19:51 · 3건"></i><i class="tsb on" style="height:40%" title="20:01~20:16 · 4건"></i><i class="tsb on" style="height:90%" title="20:53~21:53 · 9건"></i><i class="tsb on" style="height:60%" title="21:58~22:00 · 6건"></i><i class="tsb on" style="height:40%" title="22:01~22:11 · 4건"></i><i class="tsb on" style="height:40%" title="22:21~23:00 · 4건"></i><i class="tsb on" style="height:30%" title="23:18~23:26 · 3건"></i><i class="tsb on" style="height:70%" title="23:27~23:59 · 7건"></i></span><span class="tsfoot"><span class="tsl">00:51</span><span class="tspill">타임라인 보기</span><span class="tsr">23:59</span></span></summary><p class="bonehint"><b>&rarr;</b> 옆으로 밀어 시간대별 흐름 보기</p><div class="bonewrap"><div class="bonebox"><div class="bone" style="height:700px;min-width:1800px"><div class="spine"></div><div class="bar" style="left:2.0%;height:8px"></div><div class="bar" style="left:3.1%;height:8px"></div><div class="bar" style="left:4.2%;height:8px"></div><div class="bar" style="left:5.3%;height:17px"></div><div class="bar" style="left:6.4%;height:41px"></div><div class="bar" style="left:7.5%;height:17px"></div><div class="bar" style="left:8.6%;height:17px"></div><div class="bar" style="left:9.7%;height:17px"></div><div class="bar" style="left:10.7%;height:17px"></div><div class="bar" style="left:11.8%;height:33px"></div><div class="bar" style="left:12.9%;height:17px"></div><div class="bar" style="left:14.0%;height:33px"></div><div class="bar" style="left:15.1%;height:17px"></div><div class="bar" style="left:16.2%;height:17px"></div><div class="bar" style="left:17.3%;height:8px"></div><div class="bar" style="left:18.4%;height:41px"></div><div class="bar" style="left:19.5%;height:17px"></div><div class="bar" style="left:20.6%;height:8px"></div><div class="bar" style="left:21.7%;height:17px"></div><div class="bar" style="left:22.8%;height:17px"></div><div class="bar" style="left:23.9%;height:17px"></div><div class="bar" style="left:25.0%;height:8px"></div><div class="bar" style="left:26.0%;height:8px"></div><div class="bar peak" style="left:27.1%;height:58px"></div><div class="bar" style="left:28.2%;height:8px"></div><div class="bar" style="left:29.3%;height:17px"></div><div class="bar" style="left:30.4%;height:8px"></div><div class="bar" style="left:31.5%;height:8px"></div><div class="bar" style="left:32.6%;height:8px"></div><div class="bar" style="left:33.7%;height:8px"></div><div class="bar" style="left:34.8%;height:8px"></div><div class="bar" style="left:35.9%;height:8px"></div><div class="bar" style="left:37.0%;height:8px"></div><div class="bar" style="left:38.1%;height:17px"></div><div class="bar" style="left:39.2%;height:25px"></div><div class="bar" style="left:40.3%;height:8px"></div><div class="bar" style="left:41.3%;height:8px"></div><div class="bar" style="left:42.4%;height:17px"></div><div class="bar" style="left:43.5%;height:17px"></div><div class="bar" style="left:44.6%;height:17px"></div><div class="bar" style="left:45.7%;height:8px"></div><div class="bar" style="left:46.8%;height:8px"></div><div class="bar" style="left:47.9%;height:8px"></div><div class="bar" style="left:49.0%;height:8px"></div><div class="bar" style="left:50.1%;height:8px"></div><div class="bar" style="left:51.2%;height:8px"></div><div class="bar" style="left:52.3%;height:8px"></div><div class="bar" style="left:53.4%;height:8px"></div><div class="bar" style="left:54.5%;height:17px"></div><div class="bar" style="left:55.6%;height:8px"></div><div class="bar" style="left:56.7%;height:8px"></div><div class="bar" style="left:57.7%;height:8px"></div><div class="bar" style="left:58.8%;height:8px"></div><div class="bar" style="left:59.9%;height:17px"></div><div class="bar" style="left:61.0%;height:8px"></div><div class="bar" style="left:62.1%;height:17px"></div><div class="bar" style="left:63.2%;height:8px"></div><div class="bar" style="left:64.3%;height:8px"></div><div class="bar" style="left:65.4%;height:8px"></div><div class="bar" style="left:66.5%;height:8px"></div><div class="bar" style="left:67.6%;height:8px"></div><div class="bar" style="left:68.7%;height:17px"></div><div class="bar" style="left:69.8%;height:8px"></div><div class="bar" style="left:70.9%;height:8px"></div><div class="bar" style="left:72.0%;height:8px"></div><div class="bar" style="left:73.0%;height:8px"></div><div class="bar" style="left:74.1%;height:17px"></div><div class="bar" style="left:75.2%;height:8px"></div><div class="bar" style="left:76.3%;height:8px"></div><div class="bar" style="left:77.4%;height:33px"></div><div class="bar" style="left:78.5%;height:25px"></div><div class="bar" style="left:79.6%;height:17px"></div><div class="bar" style="left:80.7%;height:8px"></div><div class="bar" style="left:81.8%;height:8px"></div><div class="bar" style="left:82.9%;height:33px"></div><div class="bar" style="left:84.0%;height:8px"></div><div class="bar" style="left:85.1%;height:17px"></div><div class="bar" style="left:86.2%;height:8px"></div><div class="bar" style="left:87.3%;height:17px"></div><div class="bar" style="left:88.3%;height:8px"></div><div class="bar" style="left:89.4%;height:8px"></div><div class="bar" style="left:90.5%;height:8px"></div><div class="bar" style="left:91.6%;height:8px"></div><div class="bar" style="left:92.7%;height:8px"></div><div class="bar" style="left:93.8%;height:8px"></div><div class="bar" style="left:94.9%;height:17px"></div><div class="bar" style="left:96.0%;height:33px"></div><div class="lbl" style="left:2.0%">00:51</div><div class="lbl" style="left:17.3%">13:21</div><div class="peaktag" style="left:27.1%;bottom:66px">13:49 · 7건</div><div class="lbl" style="left:32.6%">14:12</div><div class="lbl" style="left:47.9%">16:24</div><div class="lbl" style="left:63.2%">19:06</div><div class="lbl" style="left:78.5%">21:00</div><div class="lbl" style="left:93.8%">23:27</div><div class="lbl" style="left:96.0%">23:59</div><div class="rib up" style="left:2.0%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-bottom:46px"><div class="t">00:51-00:51</div><h3>뮤즈 사용 소감</h3></div></div><div class="rib dn" style="left:17.3%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-top:46px"><div class="t">13:21-14:01</div><h3>방 멤버 생일 축하</h3></div></div><div class="rib up" style="left:32.6%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-bottom:46px"><div class="t">14:12-14:23</div><h3>헬륨·오퍼스 5.5 평가</h3></div></div><div class="rib dn" style="left:35.9%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-top:46px"><div class="t">14:24-14:29</div><h3>코덱스 한도 통합과 6.3 차감</h3></div></div><div class="rib up" style="left:41.3%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-bottom:138px"><div class="t">14:45-16:24</div><h3>oheasy 카톡 로그인 오류</h3></div></div><div class="rib dn" style="left:42.4%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-top:138px"><div class="t">14:51-07:02</div><h3>코덱스 한도 리셋 기대</h3></div></div><div class="rib up" style="left:45.7%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-bottom:46px"><div class="t">15:26-15:27</div><h3>스카이다이브 윈도우 지원</h3></div></div><div class="rib dn" style="left:49.0%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-top:46px"><div class="t">16:44-16:54</div><h3>코덱스 의사결정 이해도 조사</h3></div></div><div class="rib up" style="left:54.5%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-bottom:138px"><div class="t">17:16-19:29</div><h3>스마트 글래스 고민</h3></div></div><div class="rib dn" style="left:55.6%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-top:138px"><div class="t">18:01-19:40</div><h3>앤트로픽 AI 개발 제한 발언</h3></div></div><div class="rib up" style="left:66.5%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-bottom:46px"><div class="t">19:41-19:48</div><h3>오퍼스 5.6 출시 문의</h3></div></div><div class="rib dn" style="left:72.0%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-top:46px"><div class="t">19:50-20:01</div><h3>앤트로픽 rattle 공개</h3></div></div><div class="rib up" style="left:75.2%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-bottom:138px"><div class="t">20:15-22:21</div><h3>신세계 상품권 교환 문의</h3></div></div><div class="rib dn flip" style="left:76.3%"><div class="stem" style="height:138px"></div><div class="ribcard" style="margin-top:138px"><div class="t">22:44-22:44</div><h3>에이전트 환경 도구 비교</h3></div></div><div class="rib up" style="left:77.4%"><div class="stem" style="height:230px"></div><div class="ribcard" style="margin-bottom:230px"><div class="t">20:53-21:00</div><h3>계정 변경과 출석 기록</h3></div></div><div class="rib dn" style="left:78.5%"><div class="stem" style="height:230px"></div><div class="ribcard" style="margin-top:230px"><div class="t">21:00-21:00</div><h3>제미나이 채팅 디자인</h3></div></div><div class="rib up flip" style="left:79.6%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-bottom:46px"><div class="t">23:25-23:54</div><h3>아스트라 6.3·페이블 UI</h3></div></div><div class="rib dn" style="left:86.2%"><div class="stem" style="height:46px"></div><div class="ribcard" style="margin-top:46px"><div class="t">22:11-22:11</div><h3>카톡 정지 사례 문의</h3></div></div></div></div></div></details>
+
+<section class="details"><article class="dcard"><div class="t">14:24-14:29<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>코덱스 한도 통합과 6.3 차감</h2><p class="sum">ChatGPT 한도 통합 후 요율이 조정되면서 사실상 50% 너프됐다는 주장이 나왔다. 12월 11일 출시 때 OpenAI는 아스트라 6.3 사용량이 6.2의 3배라고 했고, 13일 티보가 &#x27;3배는 영구적&#x27;이라고 확인했다. 그런데 14일 Chat·Work 통합 직후 Pro 계정 2개로 6.2→6.3→6.2 순으로 돌린 GitHub 테스트에서는 6.3이 6.2와 거의 같은 요율(약 1.06배)로 차감됐다. 한 멤버는 6.3 첫날엔 많이 돌려도 100%에서 안 깎였는데, 통합 후 주간한도 리셋부터 급격히 깎였다고 경험을 덧붙였다. 이어 &#x27;한도는 계속 줄이되 모델 성능이 늘어 결국 더 오래 쓸 수 있다&#x27;는 취지의 발언을 누가 했는데 티보였는지 기억을 더듬었다.</p><ul><li>티보는 OpenAI에서 ChatGPT와 Codex를 총괄하는 제품 리더로, 13일에 &#x27;3배는 영구적&#x27;이라고 확인했다.</li><li>구독 요금제별 한도를 비교하는 외부 페이지가 공유됐다.</li><li>GitHub 이슈의 테스트에서는 6.3의 실제 차감이 6.2의 약 1.06배에 그쳤다.</li><li>아스트라 6.3은 OpenAI가 공식 발표하지 않은 차기 모델로, 코덱스 일부 사용자에게 먼저 연결되는 정황과 유출 정보만 있다.</li><li>한도는 줄어드는 대신 모델 성능이 올라 총 사용 가능 시간은 늘 것이라는 말이 있었다는 회상이 나왔다.</li><li><a href="https://github.com/openai/codex/issues/69034" rel="nofollow ugc noopener noreferrer" target="_blank">https://github.com/openai/codex/issues/69034</a></li></ul></article><article class="dcard"><div class="t">14:51-07:02<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>코덱스 한도 리셋 기대</h2><p class="sum">한 멤버가 한국 시간 내일(12월 20일 일요일) 오전 9시까지라는 시한을 공유했고, 시한이 무엇에 대한 것인지는 대화에 명시되지 않았다. 멤버들은 한도를 풀로 돌려놔야겠다거나 이미 하루 만에 소진했다고 토로했다. 밤에는 내일 리셋에 대비해 탈탈 털어 썼다는 얘기가 나왔고, 티보가 리셋 시점을 언제 언급했는지 묻는 질문도 있었다. 다음 날 오전 7시 2분경 리셋이 됐다는 반응이 나왔고, 일부는 한도를 다 쓰지 못해 아쉬워했다.</p><ul><li>한국 시간 12월 20일 일요일 오전 9시까지라는 시점이 공유됐다.</li><li>한도를 풀로 돌리려는 멤버와 이미 소진한 멤버가 있었다.</li><li>리셋 직전에 한도를 몰아 쓴 멤버가 여럿이었다.</li><li>오전 7시경 리셋이 확인됐고, 미처 다 못 쓴 멤버가 아쉬워했다.</li></ul></article><article class="dcard"><div class="t">15:26-15:27<span class="catchip c-tool">도구·라이브러리</span></div><h2>스카이다이브 윈도우 지원</h2><p class="sum">스카이다이브가 윈도우를 지원하게 됐다는 소식이 공유됐다. 연말 선물로 플러스 요금제와 비즈니스 스탠다드 사용자에게 1월 2일까지 매주 최대 1시간 무료로 제공된다. 프로 요금제는 무료 제공 대상이 아니라는 점도 함께 언급됐다. 스카이다이브는 Claude Code·Cursor·Codex 같은 로컬 코딩 에이전트의 설정을 클라우드의 지속형 환경으로 가져와 돌려 주고 Slack·이메일·iMessage로 대화하게 해 주는 플랫폼이며, 같은 이름으로 OpenAI가 맥 화면을 보고 음성으로 데스크톱 소프트웨어를 조작하는 ChatGPT용 기능도 최근 발표됐다.</p><ul><li>윈도우 지원이 추가됐다.</li><li>플러스·비즈니스 스탠다드는 1월 2일까지 매주 최대 1시간 무료다.</li><li>프로 요금제는 무료 제공이 없다.</li><li>같은 이름의 서비스가 둘 있어 혼동하기 쉽다.</li></ul></article><article class="dcard"><div class="t">16:44-16:54<span class="catchip c-res">자료·링크 공유</span></div><h2>코덱스 의사결정 이해도 조사</h2><p class="sum">OpenAI가 자사 연구진 94명에게 코덱스의 의사결정 이해도를 조사한 결과가 기사로 공유됐다. 핵심 결정의 정답률은 51%에 그쳤고 전체 문항의 43%는 &#x27;잘 모르겠다&#x27;고 답했다. 공유한 멤버는 앞으로 인간의 이해 부족이 커지고 통제권이 AI로 넘어갈 위험이 있다고 우려했다. 다른 멤버는 장시간 작업이 길어질수록 사람의 집중력이 떨어져 승인만 누르게 되므로, 의사결정 가드레일을 두어 통제권을 넘기지 않는다고 밝혔다.</p><ul><li>조사 대상은 OpenAI 연구진 94명이었다.</li><li>핵심 결정 정답률은 51%, 전체 문항의 43%는 &#x27;잘 모르겠다&#x27;였다.</li><li>AI 이해도 저하로 통제권이 넘어갈 위험이 제기됐다.</li><li>긴 작업에서 사람의 집중력이 떨어져 승인만 반복하게 되는 문제가 지적됐다.</li><li>대응책으로 에이전트 사용 시 의사결정 가드레일을 두는 방식이 소개됐다.</li><li><a href="https://www.aitimes.com/news/articleView.html?idxno=218630" rel="nofollow ugc noopener noreferrer" target="_blank">https://www.aitimes.com/news/articleView.html?idxno=218630</a></li></ul></article><article class="dcard"><div class="t">18:01-19:40<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>앤트로픽 AI 개발 제한 발언</h2><p class="sum">앤트로픽 공동창업자가 Claude가 AI 개발을 가속하는 데 쓰이지 못하게 막겠다고 말했다는 내용이 전해졌다. 다음 오퍼스 모델부터 LLM 사전학습 연구를 차단하고, 모델 학습 단계에서도 LLM 연구 역량 발전을 늦추는 제한을 걸며, 차기 모델이 오퍼스 5.5 수준을 크게 넘지 않게 하겠다는 내용이다. 내부 모델에는 이런 제한이 없다는 점도 함께 언급됐다. 이에 대한 업계 인사들의 답글로, 소프트웨어 전반에 AI가 쓰이는 만큼 관리가 중요하다는 의견과 권력과 역량이 소수에 집중되는 속도를 높여 더 위험해진다는 비판이 소개됐다. 이후 기존 모델도 오퍼스 5.5까지 이미 성능 제한을 해 왔다는 말이 나오자, 한 멤버가 오퍼스에 대한 불만을 드러냈다.</p><ul><li>다음 오퍼스부터 LLM 사전학습 연구를 차단하겠다는 내용이었다.</li><li>차기 모델은 오퍼스 5.5 수준을 크게 넘지 못하게 하겠다고 전해졌다.</li><li>내부 모델에는 이런 제한이 없다고 알려졌다.</li><li>답글로 관리 필요성과 권력 집중 우려라는 상반된 반응이 소개됐다.</li><li>기존 모델도 오퍼스 5.5까지 성능 제한이 있었다는 말이 이어졌다.</li></ul></article><article class="dcard"><div class="t">14:12-14:23<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>헬륨·오퍼스 5.5 평가</h2><p class="sum">구글이 광고하는 오퍼스 5.5급 모델이 헬륨이라는 이야기와 함께 사진 자료가 공유됐다. 모델7을 쓰고 있다는 앤트로픽은 주가가 고공행진 중이라는 언급이 이어졌다. 이에 한 멤버가 요즘 오퍼스 5.5가 성능이 아쉽다고 반응했다. 헬륨(Gemini Helium)은 구글의 코딩·에이전트용 모델로, 이전 모델 Hydrogen보다 일부 코딩 작업 비용이 20~30% 적고 최대 2배 빠르다고 소개된다. 모델7은 Anthropic 내부용 미공개 모델로, Opus 5.5보다 성능이 높다고 보도됐지만 공식 출시는 되지 않았다.</p><ul><li>헬륨을 오퍼스 5.5에 빗댄 구글 광고 내용이 사진으로 공유됐다.</li><li>모델7은 내부에서만 쓰이는 미공개 모델로, 공식 출시는 없다.</li><li>앤트로픽 주가가 고공행진 중이라는 언급이 있었다.</li><li>한 멤버는 요즘 오퍼스 5.5 체감 성능이 나쁘다고 평가했다.</li></ul></article><article class="dcard"><div class="t">14:45-16:24<span class="catchip c-ask">질문·트러블슈팅</span></div><h2>oheasy 카톡 로그인 오류</h2><p class="sum">한 멤버가 oheasy(오이지)에서 카카오톡으로 로그인이 안 된다며 해결 방법을 물었다. 이후 다른 멤버가 새벽 1시 22분부터 테스트해 보니 인증 구조가 바뀐 것 같다고 알려줬다. 뚜렷한 해결책은 나오지 않았고 인증 방식 변경이 원인으로 의심되는 상태다. oheasy는 Claude Code에서 작업을 시키면 빠진 내용을 인터뷰로 먼저 묻고 Pickle AI 비서에게 넘기는 비공식 플러그인 겸 CLI다.</p><ul><li>카카오톡 계정 로그인이 되지 않는다는 문의가 올라왔다.</li><li>테스트해 본 멤버는 인증 구조가 변경된 듯하다고 추정했다.</li><li>해결 방법은 대화에서 제시되지 않았다.</li><li>oheasy는 작업 내용을 메신저처럼 옆 패널에 정리해 주는 비공식 도구다.</li></ul></article><article class="dcard"><div class="t">19:50-20:01<span class="catchip c-res">자료·링크 공유</span></div><h2>앤트로픽 rattle 공개</h2><p class="sum">앤트로픽의 GitHub 저장소 rattle 링크가 공유됐다. 공유한 멤버는 lean 4의 대항마가 나왔다고 평가했고, 다른 멤버는 이미 눈여겨보고 있다고 답했다. rattle의 구체적인 기능이나 용도는 대화에서 설명되지 않았다.</p><ul><li>앤트로픽 GitHub 조직의 rattle 저장소가 공유됐다.</li><li>공유자는 lean 4와 경쟁할 도구로 봤다.</li><li>이미 주시하고 있다는 반응이 있었다.</li><li>상세 기능은 대화에서 다뤄지지 않았다.</li><li><a href="https://github.com/anthropics/rattle" rel="nofollow ugc noopener noreferrer" target="_blank">https://github.com/anthropics/rattle</a></li></ul></article><article class="dcard"><div class="t">22:44-22:44<span class="catchip c-tool">도구·라이브러리</span></div><h2>에이전트 환경 도구 비교</h2><p class="sum">한 멤버가 orca, herdr, t3code, rex의 차이점과 특징을 방 봇에게 물었다. orca는 Claude Code, Codex 등 여러 AI 코딩 에이전트를 한 화면에서 병렬로 실행·관리하는 무료 오픈소스 에이전트 개발 환경이다. herdr는 여러 코딩 에이전트를 하나의 터미널 창에서 상태 추적과 함께 동시에 돌리는 Rust 기반 오픈소스 터미널 멀티플렉서다. t3code와 rex는 확인된 정보가 없다.</p><ul><li>비교 대상은 orca, herdr, t3code, rex 네 가지였다.</li><li>orca는 여러 에이전트를 한 화면에서 병렬로 관리하는 ADE다.</li><li>herdr는 터미널 안에서 에이전트를 동시에 돌리는 Rust 기반 멀티플렉서다.</li><li>t3code와 rex는 정체가 확인되지 않았다.</li></ul></article><article class="dcard"><div class="t">23:25-23:54<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>아스트라 6.3·페이블 UI</h2><p class="sum">한 멤버가 아스트라 6.3에서 어떤 수준 설정이 가성비와 성능 면에서 가장 좋은지, 특히 글을 이해한 뒤 작성하는 작업이라면 어떤지 물었다. 다른 멤버는 UI/UX 작업에서 오퍼스와 페이블 중 어느 쪽이 나은지 질문했고, 페이블이 훨씬 잘할 것이라는 답이 나왔다. 페이블(Claude Fable 5)은 Anthropic의 최상위 등급 모델로 장시간 자율 작업과 고난도 추론·에이전트 작업에 특화된 모델이다. 6.3의 최적 수준에 대한 구체적 답은 나오지 않았다.</p><ul><li>아스트라 6.3의 수준별 가성비와 글 작성 작업 적합도를 물었다.</li><li>UI/UX 작업은 오퍼스보다 페이블이 낫다는 의견이 나왔다.</li><li>페이블은 Anthropic의 최상위 등급 모델이다.</li><li>6.3 수준별 추천에 대한 답은 대화에 없었다.</li></ul></article><article class="dcard"><div class="t">13:21-14:01<span class="catchip c-etc">커뮤니티·잡담</span></div><h2>방 멤버 생일 축하</h2><p class="sum">방 멤버의 생일을 축하하는 이모지와 인사가 한꺼번에 올라왔다. 많은 멤버가 🎉🥳👏로 반응했고 당사자는 감사 인사를 남겼다. 한 멤버는 무언가를 종료 10초 전에 해냈다며 놀라워하고 같이 축하했다.</p><ul><li>다수 멤버가 같은 축하 이모지로 동참했다.</li><li>당사자와 여러 멤버가 감사 인사를 이어 남겼다.</li><li>종료 10초 전에 성공했다는 짧은 놀람 반응이 있었다.</li></ul></article><article class="dcard"><div class="t">17:16-19:29<span class="catchip c-etc">기타</span></div><h2>스마트 글래스 고민</h2><p class="sum">한 멤버가 이븐 g2와 젠틀몬스터 스마트 글래스 중 무엇을 살지 고민을 올렸다. 용도는 해외여행과 발표이고, 메타는 한국에서 muse가 탑재되지 않아 제외했다고 한다. 젠틀몬스터는 물량이 소진돼 지금 사도 5월 출고라는 점이 걸림돌이었다. 다른 멤버는 g2를 추천했지만 자동차 1인칭 운전 영상도 찍고 싶다는 이유로 고민이 이어졌고, 결국 둘 다 사라는 농담이 나왔다.</p><ul><li>비교 대상은 이븐 g2와 젠틀몬스터였다.</li><li>주요 용도는 해외여행과 발표였다.</li><li>젠틀몬스터는 지금 주문하면 5월부터 출고된다.</li><li>g2를 추천하는 의견이 나왔다.</li><li>운전 1인칭 영상 촬영 욕구 때문에 결정이 미뤄졌다.</li></ul></article><article class="dcard"><div class="t">19:41-19:48<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>오퍼스 5.6 출시 문의</h2><p class="sum">한 멤버가 방 봇에게 오퍼스 5.6이 언제 나오는지, reddit·thread 등 커뮤니티의 찌라시를 돌며 알려 달라고 여러 번 요청했다. 이번엔 아모데이 차례라는 농담과 함께, 앤트로픽이 새 모델을 낼 때마다 사용량을 리셋해 줬는지도 엄밀히 검토해 달라고 했다. 또 최근 나온 오픈웨이트 모델 muse와 더 큰 용량 모델 두 개의 성능 비교도 요청했다. 대화에서 구체적인 출시 일정이나 결론은 나오지 않았다.</p><ul><li>오퍼스 5.6 출시 시점에 대한 커뮤니티 루머 조사를 요청했다.</li><li>새 모델 출시 때마다 리셋이 있었는지 확인을 요청했다.</li><li>오픈웨이트 모델 muse와 더 큰 모델의 성능 비교를 요청했다.</li><li>구체적 결론은 대화에 나오지 않았다.</li></ul></article><article class="dcard"><div class="t">20:53-21:00<span class="catchip c-ask">질문·트러블슈팅</span></div><h2>계정 변경과 출석 기록</h2><p class="sum">한 멤버가 프로필 계정을 바꾸면 쌓아 온 출석 기록이 사라지는지 물었다. 출석 누적이 닉네임 기준인지 계정 기준인지는 확인되지 않았다. 변경 전에 현재 기록을 확인해 두고 바꾼 뒤 비교하거나 방장에게 문의하라는 방법이 안내됐다. 카카오 기본 닉네임을 쓰는 멤버는 닉네임을 바꾸라는 안내도 있었다.</p><ul><li>계정 변경 시 출석 기록 유지 여부에 대한 질문이었다.</li><li>출석 기준이 닉네임인지 계정인지는 확인되지 않았다.</li><li>변경 전후 기록을 비교하거나 방장에게 문의하는 방법이 제안됐다.</li><li>카카오 기본 닉네임 사용자에게 닉네임 변경 안내가 나갔다.</li></ul></article><article class="dcard"><div class="t">20:15-22:21<span class="catchip c-etc">커뮤니티·잡담</span></div><h2>신세계 상품권 교환 문의</h2><p class="sum">한 멤버가 신세계 상품권을 오늘까지 써야 해서 곤란해했다. 교환을 해야 쓸 수 있는데 이마트에서도 교환할 수 있다는 조언이 나왔다. 하지만 이마트와 신세계는 교환용 판매처가 다르다고 정정됐고, 둘 다 가능하면 좋았을 텐데 아쉽다는 반응이 이어졌다. 내일 백화점에 직접 물어보면 해줄 수도 있다는 의견으로 마무리됐다.</p><ul><li>상품권 사용 기한이 당일까지라 급하게 고민했다.</li><li>이마트 교환 가능 여부를 두고 의견이 갈렸다.</li><li>이마트와 신세계의 교환처가 달라 헷갈린다는 점이 확인됐다.</li><li>다음 날 백화점에 문의해 보라는 제안이 나왔다.</li></ul></article><article class="dcard"><div class="t">21:00-21:00<span class="catchip c-etc">커뮤니티·잡담</span></div><h2>제미나이 채팅 디자인</h2><p class="sum">한 멤버가 Claude를 쓸 때처럼 채팅에서 제미나이를 쓰면 디자인이 어떻다는 소감을 남겼다. 이어서 뭔가 추억을 돋우는 디자인이라고 덧붙였다. 짧은 감상이라 추가 논의는 없었다.</p><ul><li>Claude 사용 방식과 비교해 제미나이 채팅 화면을 언급했다.</li><li>레트로한 느낌이라는 감상이었다.</li><li>추가 논의는 이어지지 않았다.</li></ul></article><article class="dcard"><div class="t">22:11-22:11<span class="catchip c-ask">질문·트러블슈팅</span></div><h2>카톡 정지 사례 문의</h2><p class="sum">한 멤버가 에이전트를 쓰다가 카카오톡이 정지된 사례가 있는지 방 봇에게 물었다. 운영 관련 세부 내용은 싣지 않는다.</p><ul><li>에이전트 사용 중 카카오톡 정지 사례에 대한 질문이 나왔다.</li></ul></article><article class="dcard"><div class="t">00:51-00:51<span class="catchip c-model">AI 모델·프롬프트</span></div><h2>뮤즈 사용 소감</h2><p class="sum">한 멤버가 뮤즈를 써 보니 속이 터지는 타입이라고 평했다. 구체적인 이유나 비교는 언급되지 않았다.</p><ul><li>뮤즈에 대한 부정적인 첫인상이 공유됐다.</li><li>구체적인 근거는 제시되지 않았다.</li></ul></article></section>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+
+<footer>
+  <span>지피탁구 봇이 자동 생성한 요약 — 발화 원문과 닉네임은 담지 않습니다.</span>
+  <span class="mono">2026-12-20-0900</span>
+</footer>
+</div>
+</body>
+</html>
