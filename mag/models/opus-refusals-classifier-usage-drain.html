@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opus 거부 늘었다는 불만, 분류기 차단과 사용량 문제 구분법 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="Opus 5.6 검열 논란의 실체를 따졌다. 분류기 차단과 frontier_llm 범주, 12월 18일 사전학습 연구 차단 발표, 사용량 급감 보고를 확인된 범위에서 정리한다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/opus-refusals-classifier-usage-drain.html">
+<meta property="og:title" content="Opus 거부 늘었다는 불만, 분류기 차단과 사용량 문제 구분법">
+<meta property="og:description" content="Opus 5.6 검열 논란의 실체를 따졌다. 분류기 차단과 frontier_llm 범주, 12월 18일 사전학습 연구 차단 발표, 사용량 급감 보고를 확인된 범위에서 정리한다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/opus-refusals-classifier-usage-drain.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Opus 거부 늘었다는 불만, 분류기 차단과 사용량 문제 구분법", "description": "Opus 5.6 검열 논란의 실체를 따졌다. 분류기 차단과 frontier_llm 범주, 12월 18일 사전학습 연구 차단 발표, 사용량 급감 보고를 확인된 범위에서 정리한다.", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/opus-refusals-classifier-usage-drain.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "Claude Opus, Claude Code, frontier_llm, 분류기 차단, 사용량 한도, DeClaude, 폴백 모델", "image": "https://chat.axwith.com/mag/hero/opus-refusals-classifier-usage-drain.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Opus 5.6은 실제로 존재하나요?", "acceptedAnswer": {"@type": "Answer", "text": "조사한 범위에서 5.6이라는 버전명을 확인한 공식 출처는 없습니다. 5.5 계정 요청이 미출시 모델로 간다는 얘기도 정식 확인이 안 됐습니다. 확인된 것은 12월 18일 차기 Opus의 사전학습 연구 차단 발표입니다."}}, {"@type": "Question", "name": "Claude Code에서 safeguards flagged this message가 뜨면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "Esc를 두 번 누르거나 /rewind로 앞 지점으로 돌아가 요청을 다시 쓰고, 걸린 단계는 따로 떼어 맥락을 적습니다. /model로 모델을 되돌릴 수 있고 오탐은 /feedback으로 보고합니다."}}, {"@type": "Question", "name": "frontier_llm 차단은 무엇을 막나요?", "acceptedAnswer": {"@type": "Answer", "text": "경쟁 AI 모델을 만드는 데 도움이 될 요청을 겨냥한 서버 측 분류기입니다. 사전학습 데이터, 토크나이저, 구조, 옵티마이저, 스케일링이 대상으로 보도됐고, 인접한 일반 ML 작업이 오탐으로 걸린다는 보고도 있습니다."}}, {"@type": "Question", "name": "Opus 사용량이 빨리 닳는 건 공식 인정된 문제인가요?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub 이슈와 사용자 보고는 많지만 Anthropic의 공식 인정은 찾지 못했습니다. Agents SDK 쪽 버그 주장과 한도 실험설이 있으나 모두 미확인입니다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+<img class="artHero" src="https://chat.axwith.com/mag/hero/opus-refusals-classifier-usage-drain.webp" alt="Opus 거부 늘었다는 불만, 분류기 차단과 사용량 문제 구분법" loading="eager">
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>Opus 거부 늘었다는 불만, 분류기 차단과 사용량 문제 구분법</h1>
+  <p class="sub">최적화 요청이 막히고 사용량이 빨리 닳는다는 불만이 이어진다. 확인된 사실과 소문을 나누고, 막혔을 때 쓸 조치를 정리했다.</p>
+  <div class="meta"><span>2026-12-21</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><p>오픈채팅방에서 Opus 5.6부터 검열이 심해졌다는 불만이 이어졌다. 최적화 요청이 거부되고, 사용량이 예전보다 빨리 닳는다는 얘기였다. 일부는 당분간 클로드를 접고 GPT로 돌아가겠다고 했다.</p>
+<p>이 기사는 한 가지 질문에 답한다. 거부가 정말 늘었다면 무엇이 막는 것이고, 사용자는 무엇을 할 수 있는가.</p>
+<h2>5.6이라는 이름은 공식 확인이 안 된다</h2>
+<p>먼저 이름부터 짚어야 한다. 조사한 범위에서 &quot;Opus 5.6&quot;이라는 버전명을 확인해 주는 출처는 없었다. 일부 Opus 5.5 계정의 요청이 미출시 모델로 간다는 얘기도 마찬가지다. 방에서 돈 설명일 뿐 정식 확인은 없다.</p>
+<p>확인되는 건 따로 있다. 이달 18일 Anthropic이 차기 Opus에서 LLM 사전학습 연구를 막겠다고 발표했다. 여러 매체 보도에 따르면 대상은 사전학습 데이터, 토크나이저, 모델 구조, 옵티마이저, 스케일링이고, 모델 크기와 관계없이 기본값으로 모든 사용자에게 걸린다. 방에서 말하는 5.6이 이 차기 모델인지는 알 수 없다. 다만 &quot;LLM 관련 질문이 막힌다&quot;는 증상은 발표 내용과 겹친다.</p>
+<h2>막는 주체는 모델이 아니라 분류기다</h2>
+<p>거부는 모델이 &quot;싫다&quot;고 말해서 생기는 일만이 아니다. 한 제3자 해설은 Opus 5.5 시스템 카드가 모델 자체의 거절을 보조 수단으로, 차단 분류기를 주된 수단으로 둔다고 정리했다. 분류기는 요청과 대화에 점수를 매기고, 기준선을 넘으면 막거나 다른 모델로 내린다.</p>
+<p>한 가이드는 거부 범주를 다섯 가지로 적는다. cyber, bio, frontier_llm, reasoning_extraction, general_harms다. 그중 frontier_llm은 경쟁 AI 모델을 만드는 데 도움이 될 요청을 겨냥하며, 가이드에 따르면 무해한 머신러닝 작업도 걸릴 수 있다.</p>
+<p>Claude Code에서는 &quot;safeguards flagged this message&quot; 문구로 나타난다. 기본 동작은 같은 요청을 다른 모델로 다시 돌리는 것이다. 폴백이 없으면 API 오류만 남는다.</p>
+<img class="artInline" src="https://chat.axwith.com/mag/inline/opus-refusals-classifier-usage-drain.webp" alt="" loading="lazy"><h2>V100 최적화는 왜 걸렸을까</h2>
+<p>방에서 나온 V100 최적화 거부는 분류기 범주로 설명할 여지가 있다. 확정은 아니다. 커널·학습 속도 작업이 사전학습 인접 영역으로 읽혔을 수 있다.</p>
+<p>GitHub에는 비슷한 사례가 올라와 있다. 모델을 학습시키지 않는 추론 채점 작업 중, 입력기의 순위 관련 소스 파일을 읽다가 frontier_llm이 작동했다는 보고다. 어떤 경우엔 Opus 5로 전환됐고 어떤 경우엔 오류로 끝났다. 같은 보고에는 /feedback이 계정에서 막혀 있었다는 내용도 있다.</p>
+<p>Anthropic 쪽 인사는 일부 정상 연구가 막히고 무관한 작업이 걸릴 가능성을 인정했다고 한다. 정확도를 높이겠다는 입장이다. 대부분의 RL과 커널 작업은 계속 허용되고, 기존 모델 미세조정을 겨냥한 것도 아니라는 설명이 보도에 나온다.</p>
+<p>사용자 프로젝트를 멋대로 검열하고 지웠다는 주장은 별개다. 조사한 자료에서 이를 뒷받침하는 사례는 찾지 못했고, 방에서도 검증된 내용이 아니었다.</p>
+<h2>바깥 반응은 이미 갈라져 있다</h2>
+<p>발표 직후 주말에 #DeClaude라는 해시태그가 퍼졌다. 개발자와 연구자 중 일부가 구독을 취소하고 다른 모델로 옮기겠다고 밝혔다. 옮길 곳으로는 Codex와 Gemini 조합, 오픈 모델이 거론됐다. 방에서 GPT로 돌아가겠다는 사람이 나온 것과 같은 흐름이다.</p>
+<p>반대 의견도 있다. 제품을 만드는 대부분의 개발자는 이 차단에 걸리지 않는다는 지적이다. 실제로 얼마나 떠날지는 불분명하다고 보도들도 전한다. 경쟁 연구를 막는 반경쟁적 조치라는 비판과 안전 조치로 이해된다는 옹호가 함께 나온다.</p>
+<p>방의 불만이 이 논쟁과 얼마나 겹치는지는 가려야 한다. 일반 최적화 질문이 막힌다는 체감은 분류기가 넓게 잡는 탓일 수 있다. 의도된 차단 범위가 넓다는 뜻은 아니다.</p>
+<h2>사용량이 빨리 닳는 건 다른 문제다</h2>
+<p>검열과 사용량은 섞어 말하기 쉽지만 원인이 다르다. 사용량 불만은 Opus 5.5 출시 뒤 계속 보고됐다. claude-code 저장소에는 같은 작업량에서 주간 한도가 몇 배 빨리 닳는다는 이슈가 여럿 올라와 있다.</p>
+<p>10월 말에는 Agents SDK 쪽에 Anthropic 측 버그가 있다는 주장이 나왔다. 5시간 한도만 더 빨리 닳는다는 내용이다. 한도 실험(A/B)을 한다는 글도 돌았지만, Anthropic이 공식 인정했다는 근거는 찾지 못했다.</p>
+<p>분류기 쪽에도 비용이 있다. 한 자료는 출력 전에 도착한 bio, frontier_llm, reasoning_extraction 차단도 과금된다고 전한다. 출처가 하나라 확정은 어렵다. 그래도 거부를 반복하며 재시도하면 한도가 줄어든다는 체감과는 들어맞는다.</p>
+<h2>막혔을 때 할 수 있는 조치</h2>
+<p>공식 설정으로 frontier_llm 범주를 끄는 방법은 찾지 못했다. 현실적인 방법은 제3자 가이드에 모여 있다.</p>
+<ul><li>Esc를 두 번 누르거나 /rewind로 걸린 메시지 앞으로 돌아가 문장을 바꾼다.</li><li>걸린 단계만 별도 요청으로 떼어내고 맥락을 분명히 적는다.</li><li>/model로 원하는 모델로 돌아가거나 새 세션을 연다.</li><li>설정 방식이 궁금하면 /config에서 &quot;메시지가 걸리면 모델 전환&quot;을 &quot;매번 묻기&quot;로 바꾼다.</li><li>자기 설정 탓인지 확인하려면 claude --safe-mode로 같은 요청을 보낸다.</li><li>오탐은 /feedback으로 보고한다.</li></ul>
+<p>API로 쓰는 사람은 폴백 모델을 직접 설정하라는 안내가 있다. 보안 작업이 잦다면 Cyber Verification Program 같은 검증 경로도 있다. 그래도 허용된 작업에서 차단이 남을 수 있다고 Anthropic은 경고한다.</p>
+<p>방에서는 새 모델 출시 신호인지 궁금해했다. 12월 18일 발표는 모델명과 출시일을 밝히지 않았다. 신호라면 &quot;곧 나온다&quot;보다 &quot;나오면 이 범주가 기본값이 된다&quot;에 가깝다. 지금 걸리는 작업이 그때도 걸릴지는 정확도 개선이 얼마나 되느냐에 달렸다.</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">Claude Opus</span><span class="chip">Claude Code</span><span class="chip">frontier_llm</span><span class="chip">분류기 차단</span><span class="chip">사용량 한도</span><span class="chip">DeClaude</span><span class="chip">폴백 모델</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://thezvi.substack.com/p/claude-opus-5-is-highly-capable-but" rel="nofollow noopener">https://thezvi.substack.com/p/claude-opus-5-is-highly-capable-but</a></li><li><a href="https://zerohedge.com/ai/terrible-misanthropic-backlash-erupts-next-claude-will-refuse-help-anyone-pretrain-llms-except" rel="nofollow noopener">https://zerohedge.com/ai/terrible-misanthropic-backlash-erupts-next-claude-will-</a></li><li><a href="https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opus" rel="nofollow noopener">https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opu</a></li><li><a href="https://www.datastudios.org/post/claude-next-opus-blocks-llm-pretraining-research-fallback-earlier-model" rel="nofollow noopener">https://www.datastudios.org/post/claude-next-opus-blocks-llm-pretraining-researc</a></li><li><a href="https://www.trendingtopics.eu/declaude-anthropic-ai-research-backlash/" rel="nofollow noopener">https://www.trendingtopics.eu/declaude-anthropic-ai-research-backlash/</a></li><li><a href="https://github.com/anthropics/claude-code/issues/115431" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/115431</a></li><li><a href="https://github.com/anthropics/claude-code/issues/105621" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/105621</a></li><li><a href="https://github.com/anthropics/claude-code/issues/105125" rel="nofollow noopener">https://github.com/anthropics/claude-code/issues/105125</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>Opus 5.6은 실제로 존재하나요?</h2><p class="sum">조사한 범위에서 5.6이라는 버전명을 확인한 공식 출처는 없습니다. 5.5 계정 요청이 미출시 모델로 간다는 얘기도 정식 확인이 안 됐습니다. 확인된 것은 12월 18일 차기 Opus의 사전학습 연구 차단 발표입니다.</p></article><article class="dcard"><div class="t">Q</div><h2>Claude Code에서 safeguards flagged this message가 뜨면 어떻게 하나요?</h2><p class="sum">Esc를 두 번 누르거나 /rewind로 앞 지점으로 돌아가 요청을 다시 쓰고, 걸린 단계는 따로 떼어 맥락을 적습니다. /model로 모델을 되돌릴 수 있고 오탐은 /feedback으로 보고합니다.</p></article><article class="dcard"><div class="t">Q</div><h2>frontier_llm 차단은 무엇을 막나요?</h2><p class="sum">경쟁 AI 모델을 만드는 데 도움이 될 요청을 겨냥한 서버 측 분류기입니다. 사전학습 데이터, 토크나이저, 구조, 옵티마이저, 스케일링이 대상으로 보도됐고, 인접한 일반 ML 작업이 오탐으로 걸린다는 보고도 있습니다.</p></article><article class="dcard"><div class="t">Q</div><h2>Opus 사용량이 빨리 닳는 건 공식 인정된 문제인가요?</h2><p class="sum">GitHub 이슈와 사용자 보고는 많지만 Anthropic의 공식 인정은 찾지 못했습니다. Agents SDK 쪽 버그 주장과 한도 실험설이 있으나 모두 미확인입니다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-20-1800.html">2026-12-20 12-20 09:06~17:50</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
