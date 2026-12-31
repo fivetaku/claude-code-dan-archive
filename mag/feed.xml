@@ -5,6 +5,22 @@
   <description>클로드코드 사용자 커뮤니티(클코단) 논의를 정리한 매거진</description>
   <language>ko</language>
   <item>
+    <title>팀즈 실시간 통역 툴 직접 만들기: 제미나이 연결 구조와 API 비용</title>
+    <link>https://chat.axwith.com/mag/ops/teams-live-interpreter-gemini-api.html</link>
+    <guid isPermaLink="true">https://chat.axwith.com/mag/ops/teams-live-interpreter-gemini-api.html</guid>
+    <category>배포·운영</category>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0900</pubDate>
+    <description>팀즈 회의 음성을 제미나이 라이브 번역 API로 통역해 RTT나 자막으로 보내는 구조를 정리했다. 분당 요금, 팀즈 인터프리터와의 차이, 55일 데이터 보관 조건, 봇끼리 회의시키는 테스트 방법까지 공식 문서를 바탕으로 살폈다.</description>
+  </item>
+  <item>
+    <title>AI가 짠 코드, 사람 리뷰 없이 배포해도 될까: pre-commit과 훅 설정법</title>
+    <link>https://chat.axwith.com/mag/workflow/ai-code-without-human-review.html</link>
+    <guid isPermaLink="true">https://chat.axwith.com/mag/workflow/ai-code-without-human-review.html</guid>
+    <category>워크플로우·방법론</category>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0900</pubDate>
+    <description>AI가 작성한 코드를 사람이 일일이 리뷰하지 않으려면 무엇이 필요할까. pre-commit과 Claude Code·Codex 훅의 차이, 우회를 막는 병합 규칙, 사람이 계속 승인해야 할 변경을 공식 문서와 최신 연구로 살펴본다.</description>
+  </item>
+  <item>
     <title>Orca 봇(오르카 봇) 꼭 필요할까? 기존 자동화와 비교한 도입 기준</title>
     <link>https://chat.axwith.com/mag/tools/orca-bots-worth-it-vs-automation.html</link>
     <guid isPermaLink="true">https://chat.axwith.com/mag/tools/orca-bots-worth-it-vs-automation.html</guid>
@@ -227,21 +243,5 @@
     <category>도구·라이브러리</category>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0900</pubDate>
     <description>Meta의 Muse와 Muse Code는 계정·요금·토큰이 따로다. Muse Code 설치와 인증, Claude Code에서 muse exec를 MCP로 부르는 방법, 한계를 정리했다.</description>
-  </item>
-  <item>
-    <title>GPT-6.3 Astra 사용량 3배, 실제 소진량 재 보니</title>
-    <link>https://chat.axwith.com/mag/models/gpt-6-3-astra-usage-3x-measured.html</link>
-    <guid isPermaLink="true">https://chat.axwith.com/mag/models/gpt-6-3-astra-usage-3x-measured.html</guid>
-    <category>AI 모델·프롬프트</category>
-    <pubDate>Sun, 13 Dec 2026 12:00:00 +0900</pubDate>
-    <description>OpenAI가 GPT-6.3 Astra의 Plus·Pro·Business 사용량을 3배로 늘렸다. Codex 소진 기록 비교와 6.2 Fast 사용자의 체감 배수를 따져 본다.</description>
-  </item>
-  <item>
-    <title>광명시 AI 검색 &#x27;광쫀쿠&#x27; 논란: 정액제와 데모 사이트 해명 따져보기</title>
-    <link>https://chat.axwith.com/mag/resources/gwangmyeong-ai-search-demo-controversy.html</link>
-    <guid isPermaLink="true">https://chat.axwith.com/mag/resources/gwangmyeong-ai-search-demo-controversy.html</guid>
-    <category>자료·링크 공유</category>
-    <pubDate>Sat, 12 Dec 2026 12:00:00 +0900</pubDate>
-    <description>광명시 AI 검색 &#x27;광쫀쿠&#x27; 논란에서 업체가 내놓은 정액제·데모 사이트 해명을 확인된 사실 위주로 따지고, AI 서비스 운영자가 챙길 점을 짚는다.</description>
   </item>
 </channel></rss>
