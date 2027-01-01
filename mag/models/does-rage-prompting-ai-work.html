@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프롬프트 엔지니어링 무용론, AI는 갈굴수록 일을 잘할까 — 클코단 매거진</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-STD1JBGG3R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-STD1JBGG3R");</script>
+<meta name="description" content="AI를 몰아붙이면 결과가 좋아질까. 펜실베이니아주립대와 와튼의 실험, OpenAI·Anthropic 공식 가이드, xQc의 작업 방식을 비교해 레이지 프롬프팅의 실제 효과와 지시문에 꼭 넣을 항목을 정리했다.">
+<link rel="canonical" href="https://chat.axwith.com/mag/models/does-rage-prompting-ai-work.html">
+<meta property="og:title" content="프롬프트 엔지니어링 무용론, AI는 갈굴수록 일을 잘할까">
+<meta property="og:description" content="AI를 몰아붙이면 결과가 좋아질까. 펜실베이니아주립대와 와튼의 실험, OpenAI·Anthropic 공식 가이드, xQc의 작업 방식을 비교해 레이지 프롬프팅의 실제 효과와 지시문에 꼭 넣을 항목을 정리했다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chat.axwith.com/mag/models/does-rage-prompting-ai-work.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "프롬프트 엔지니어링 무용론, AI는 갈굴수록 일을 잘할까", "description": "AI를 몰아붙이면 결과가 좋아질까. 펜실베이니아주립대와 와튼의 실험, OpenAI·Anthropic 공식 가이드, xQc의 작업 방식을 비교해 레이지 프롬프팅의 실제 효과와 지시문에 꼭 넣을 항목을 정리했다.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "author": {"@type": "Organization", "name": "클코단 매거진"}, "publisher": {"@type": "Organization", "name": "클코단 매거진"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://chat.axwith.com/mag/models/does-rage-prompting-ai-work.html"}, "articleSection": "AI 모델·프롬프트", "keywords": "프롬프트 엔지니어링, 레이지 프롬프팅, xQc, 바이브 코딩, AI 에이전트, 프롬프트 작성법, xqc-mode", "image": "https://chat.axwith.com/apple-touch-icon.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI에게 화를 내거나 협박하면 답변이 더 좋아지나?", "acceptedAnswer": {"@type": "Answer", "text": "일관된 효과는 확인되지 않았다. 펜실베이니아주립대 실험에서는 무례한 말투의 정답률이 4%포인트 높았지만, 후속 연구에서는 모델마다 차이가 컸다. 와튼스쿨 연구에서는 협박과 팁 약속 모두 전체 성적을 의미 있게 올리지 못했다."}}, {"@type": "Question", "name": "레이지 프롬프팅이란 무엇인가?", "acceptedAnswer": {"@type": "Answer", "text": "정돈된 지시문 대신 AI 에이전트에게 고함치듯 명령을 쏟아내는 방식을 말한다. 스트리머 xQc가 2026년 12월 AI로 게임을 만드는 방송을 하면서 널리 알려졌다. 데이터캠프는 이 방식에서 목소리 크기보다 계속 제공되는 맥락과 피드백에 주목했다."}}, {"@type": "Question", "name": "프롬프트 엔지니어링은 이제 배울 필요가 없나?", "acceptedAnswer": {"@type": "Answer", "text": "외워 쓰는 문구의 가치는 낮아졌지만 목표, 맥락, 제약, 완료 조건을 전달하는 능력은 여전히 필요하다. 워크데이 조사에서 기초 AI 역량 수요는 2026년 1월 정점 이후 25% 줄었다. 반면 AI 도구 제작과 자동화 역량 수요는 2025년 9월부터 2026년 7월까지 51% 늘었다."}}, {"@type": "Question", "name": "코딩 에이전트 프롬프트에는 무엇을 넣어야 하나?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI의 Codex 모범 사례는 목표, 맥락, 제약, 완료 조건 네 가지를 권한다. 관련 파일과 오류를 알려주고, 건드리면 안 되는 범위와 통과해야 할 테스트를 적으면 된다."}}]}</script>
+<style>:root{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+@media (prefers-color-scheme: dark){:root{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}}
+:root[data-theme="dark"]{--ground:#17140F;--surface:#211C13;--line:#37301F;--ink:#EFE8D8;--muted:#ADA189;--accent:#FBDA30;--on-accent:#201C13;--accent-deep:#FBDA30;--shadow:0 1px 2px rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.35);--chip-bg:#2C2617;}
+:root[data-theme="light"]{--ground:#F7F5EF;--surface:#FFFFFF;--line:#E3DECF;--ink:#201C13;--muted:#6B6152;--accent:#F5C400;--on-accent:#201C13;--accent-deep:#7A6200;--shadow:0 1px 2px rgba(32,28,19,.05),0 6px 18px rgba(32,28,19,.06);--chip-bg:#F2EBD4;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+font-family:"Pretendard Variable","Pretendard",-apple-system,"Apple SD Gothic Neo",
+"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+-webkit-text-size-adjust:100%}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(min-width:760px){body{font-size:18px}}
+
+/* 검색 결과 위 타임라인 진입 — 목록은 그대로 두고 새 탭으로 보낸다 (2026-09-07 오너) */
+.tlgo{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px;margin:0 0 14px;
+padding:14px 18px;border:1px solid var(--accent);border-radius:12px;background:var(--surface);
+text-decoration:none;color:var(--ink)}
+.tlgoi{grid-row:1/3;width:26px;height:26px;color:var(--accent-deep)}
+.tlgo:hover{background:var(--chip-bg)}
+.tlgo b{font-size:15.5px;font-weight:750;letter-spacing:-.01em}
+.tlgo span{font-size:13px;color:var(--muted)}
+
+/* mono는 한글이 섞이지 않는 곳에만 — mono 폰트에 한글이 없어 서체가 섞이면 지저분해진다 */
+/* 전역 기본 링크 — 규칙 없는 컨텍스트(푸터·본문·소개 페이지 등)가 브라우저 기본
+   보라 밑줄로 새는 걸 막는 바닥 스타일(2026-08-06 오너 스크린샷 2건: nav·푸터).
+   구체 선택자(nav a·.tabs a·.entry h3 a…)가 우선순위로 이기므로 기존 스타일은 안 깨진다. */
+a{color:var(--accent-deep);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--accent-deep)}
+/* 되돌아가기 링크. _PAGE_CSS에만 있어서 이 CSS를 쓰는 페이지(매거진·레포·주간·Q&A·월별)는
+   전부 브라우저 기본 보라 밑줄로 나왔다(2026-08-06 오너 스크린샷). 두 CSS 모두에 둔다. */
+nav a{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:600;
+color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent-deep)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 88px}
+@media(min-width:600px){.wrap{padding:44px 24px 88px}}
+header .mark{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:800;
+font-size:13px;padding:5px 11px;border-radius:5px;margin-bottom:12px}
+h1{font-size:clamp(27px,6vw,34px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em;line-height:1.3}
+.sub{font-size:16px;color:var(--muted);margin:0;max-width:52ch;line-height:1.7}
+
+.hero{margin:24px 0 8px;padding:18px 20px;background:var(--surface);
+border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);position:relative}
+.hero .fresh{font-size:13px;font-weight:700;color:var(--accent-deep);letter-spacing:.01em}
+.hero h2{margin:6px 0 8px;font-size:20px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero h2 a::after{content:"";position:absolute;inset:0}
+.hero .hmeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.find{margin:20px 0 8px}
+.find input{width:100%;font-size:17px;padding:13px 15px;min-height:48px;
+border:1px solid var(--line);border-radius:10px;background:var(--surface);
+color:var(--ink);font-family:inherit}
+.find input::placeholder{color:var(--muted)}
+.findhint{font-size:13px;color:var(--muted);margin:7px 2px 0}
+
+.dategroup{margin-top:28px}
+.dategroup>h2{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;font-weight:800;
+color:var(--accent-deep);letter-spacing:.06em;margin:0 0 2px}
+.entry{display:block;padding:16px 4px;border-top:1px solid var(--line);position:relative}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.slot{display:inline-block;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+font-weight:800;font-size:14px;color:var(--accent-deep);margin-bottom:4px}
+@media(min-width:600px){
+  .entry{display:grid;grid-template-columns:56px 1fr;gap:16px}
+  .slot{margin:0;padding-top:4px;font-size:15px;color:var(--ink)}
+}
+.entry h3{margin:0 0 4px;font-size:18px;font-weight:750;letter-spacing:-.01em;line-height:1.45}
+@media(min-width:600px){.entry h3{font-size:19px}}
+.entry h3 a{color:var(--ink);text-decoration:none}
+.entry h3 a::after{content:"";position:absolute;inset:0}
+.entry h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);
+text-decoration-thickness:2px;text-underline-offset:3px}
+.emeta{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;
+margin-bottom:8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--chip-bg);
+border-radius:4px;padding:3px 8px;letter-spacing:.01em;line-height:1.45}
+
+.months{margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.months h2{font-size:15px;font-weight:800;margin:0 0 10px;color:var(--muted)}
+.months a{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-deep);
+text-decoration:none;border:1px solid var(--line);border-radius:8px;
+padding:7px 13px;margin:0 6px 6px 0}
+.empty{padding:26px 4px;color:var(--muted);font-size:15px}
+/* 탭 규칙은 _TABS_CSS 단일 정본 — 여기 복제하지 마라.
+   2026-08-30 사고: _INDEX_CSS에만 있고 _TABS_CSS엔 없어서 홈 모바일 수정이 안 먹었다. */
+/* 레포 카드는 대화 카드의 grid(56px 1fr)를 물려받지 않는다 — slot이 없어 좁은 컬럼에 갇힌다 */
+.entry.repo{display:block;padding:18px 4px}
+.entry.repo>div{min-width:0}
+.entry.repo h3{word-break:normal;overflow-wrap:anywhere}
+/* 레포 카탈로그도 대화 요약과 같은 900px 폭 — 그 안에서 카드를 2~3열로 */
+.repogrid{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:680px){
+  .repogrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .repogrid .entry.repo{border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow)}
+}
+.repo .rmeta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.ghbtn{position:relative;z-index:1;display:inline-block;margin-top:6px;font-size:12.5px;
+font-weight:700;color:var(--accent-deep);text-decoration:none;border:1px solid var(--line);
+border-radius:8px;padding:5px 11px;background:var(--surface)}
+.ghbtn:hover{border-color:var(--accent)}
+@media(min-width:760px){
+  .sub{font-size:17px}
+  .entry h3{font-size:20px}
+  .emeta,.rmeta,.findhint{font-size:14.5px}
+  .chip{font-size:13.5px}
+  .repo ul{font-size:14.5px}
+  footer{font-size:14px}
+  .find input{font-size:17px}
+  .tabs a{font-size:15px}
+}
+.repo .rlang{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+background:var(--chip-bg);border-radius:4px;padding:2px 8px;margin-right:6px}
+.repo .rstar{display:inline-block;font-size:12px;font-weight:700;color:var(--accent-deep);
+margin-right:6px;font-variant-numeric:tabular-nums}
+.repo ul{margin:8px 0 0;padding-left:17px;font-size:13.5px;color:var(--muted)}
+.repo li{margin-bottom:5px}
+.repo .gh{font-size:13px;font-weight:700;color:var(--accent-deep);text-decoration:none}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+font-size:13px;color:var(--muted);max-width:60ch;line-height:1.7}
+.tabs{display:flex;gap:6px;margin:18px 0 4px}
+.tabs a{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;
+padding:8px 14px;border-radius:8px;border:1px solid var(--line)}
+.tabs a.on{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.tabs a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border-color:var(--accent);opacity:.92}
+.tabs a{white-space:nowrap;display:inline-flex;align-items:baseline;gap:0}
+.tabs a i{font-style:normal;order:-1}
+.joinrow{display:none}
+@media(max-width:640px){
+.tabs{flex-wrap:nowrap;gap:5px}
+.tabs a{flex:0 0 auto;font-size:13.5px;padding:8px 11px}
+.tabs a i{display:none}            /* 라벨 축약: '대화 요약'→'요약' */
+.tabs a.join{display:none}          /* 참여 버튼은 탭 줄에서 빼고 아래 줄로 */
+.joinrow{display:block;margin:8px 0 4px}
+.joinrow a.join{display:inline-flex;align-items:center;justify-content:center;width:100%;
+color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);
+border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;text-decoration:none}}
+@media(max-width:640px){.tabs{overflow-x:auto;flex-wrap:nowrap;
+-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;font-size:13px;padding:7px 12px}
+.tabs a.join{margin-left:6px}}
+
+.wkstat{margin-top:30px}
+.wkstat h2{font-size:15px;font-weight:800;color:var(--muted);margin:22px 0 10px}
+.days{display:flex;align-items:flex-end;gap:8px;height:100px;padding:0 2px}
+.daycol{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.daybar{width:100%;max-width:44px;background:var(--accent);border-radius:3px 3px 0 0}
+.daylbl{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted)}
+.catrow{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.catname{font-size:13.5px;min-width:110px;color:var(--ink)}
+.catbar{height:9px;background:var(--accent);border-radius:5px;opacity:.85}
+.catnum{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+.wkbanner{display:block;margin:18px 0 4px;padding:13px 16px;background:var(--surface);
+border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);
+font-size:15px;font-weight:700;box-shadow:var(--shadow)}
+.wkbanner span{color:var(--accent-deep)}
+
+/* 카테고리 칩 — 옐로 액센트와 경쟁하지 않는 저채도 흙빛 6색.
+   대비비 실측(WCAG): 라이트 칩내부 5.75~6.38:1 / 다크 8.10~8.57:1 — 전 항목 AA 통과. */
+:root{--cat-tool-bg:#E7EADB;--cat-tool-fg:#4A5A38;
+--cat-flow-bg:#F0E2D8;--cat-flow-fg:#7A4B33;
+--cat-ask-bg:#F2E0DC;--cat-ask-fg:#7E3F35;
+--cat-model-bg:#EAE3E8;--cat-model-fg:#5E4A5C;
+--cat-res-bg:#E0E6EA;--cat-res-fg:#3F5563;
+--cat-etc-bg:#EAE6DC;--cat-etc-fg:#5A5344}
+@media (prefers-color-scheme: dark){:root{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}}
+:root[data-theme="dark"]{--cat-tool-bg:#2A3021;--cat-tool-fg:#C3D2AB;
+--cat-flow-bg:#34261D;--cat-flow-fg:#E2BFA6;
+--cat-ask-bg:#35241F;--cat-ask-fg:#E8B4A8;
+--cat-model-bg:#2E2730;--cat-model-fg:#D3C0D0;
+--cat-res-bg:#212B31;--cat-res-fg:#B4C9D6;
+--cat-etc-bg:#2C281E;--cat-etc-fg:#CFC5AE}
+.dcard .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.catchip{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.catchip.c-tool{background:var(--cat-tool-bg);color:var(--cat-tool-fg)}
+.catchip.c-flow{background:var(--cat-flow-bg);color:var(--cat-flow-fg)}
+.catchip.c-ask{background:var(--cat-ask-bg);color:var(--cat-ask-fg)}
+.catchip.c-model{background:var(--cat-model-bg);color:var(--cat-model-fg)}
+.catchip.c-res{background:var(--cat-res-bg);color:var(--cat-res-fg)}
+.catchip.c-etc{background:var(--cat-etc-bg);color:var(--cat-etc-fg)}
+
+.artbody{margin-top:22px}
+.artnav{display:flex;align-items:center}.artnav a.join{margin-left:auto;color:var(--on-accent);background:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:5px 14px;font-size:13.5px;text-decoration:none;opacity:.92}
+.joinbox{margin:26px 0 6px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:var(--surface)}
+.joinbox b{display:block;margin-bottom:4px}.joinbox p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.joinbox a.join{display:inline-block;color:var(--on-accent);background:var(--accent);border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600}
+.artHero{width:100%;border-radius:12px;margin:16px 0 4px;display:block;border:1px solid var(--line)}
+.artbody h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 10px}
+.artbody p{margin:13px 0;line-height:1.78}
+.artbody ul,.artbody ol{margin:13px 0 13px 18px}.artbody li{margin:6px 0;line-height:1.7}
+.artbody ol{padding-left:8px}.artbody ol li{padding-left:6px;margin:10px 0}
+.artbody pre{margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font-size:12.5px;line-height:1.55}
+.artbody pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--fg,inherit)}
+.artbody :not(pre)>code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;padding:1px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);word-break:break-all}
+.artbody a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.artInline{width:100%;border-radius:12px;margin:26px 0 8px;display:block;border:1px solid var(--line)}
+.secttl{font-size:15px;font-weight:800;color:var(--muted);margin:36px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tabwrap"><nav class="tabs"><a href="../../"><b>요약</b><i> 대화</i></a><a href="../../repos/"><b>레포</b><i> 공유된</i></a><a href="../../weekly/"><b>주간</b><i> 정리</i></a><a class="on" href="../../mag/"><b>매거진</b><i></i></a><a href="../../qna/"><b>Q&amp;A</b><i></i></a></nav><div class="joinrow"><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'nav'})}catch(e){}">클코단 참여하기 &rarr;</a></div></div>
+<nav class="artnav"><a href="../">&larr; 클코단 매거진</a></nav>
+
+<header>
+  <span class="catchip c-model">AI 모델·프롬프트</span>
+  <h1>프롬프트 엔지니어링 무용론, AI는 갈굴수록 일을 잘할까</h1>
+  <p class="sub">xQc의 레이지 프롬프팅이 화제가 된 지금, 말투 실험과 공식 가이드로 호통의 효과와 프롬프트에 남는 기술을 따져봤다</p>
+  <div class="meta"><span>2027-01-01</span><span>논의 <b>1</b>회 정리</span></div>
+</header>
+<div class="artbody"><h2>xQc는 호통만 친 게 아니라 계속 설명했다</h2>
+<p>논쟁에 불을 붙인 사람은 캐나다 출신 스트리머 xQc다. 넷인플루언서 보도에 따르면 xQc는 2026년 12월 8일 Claude로 로블록스 게임을 만드는 방송을 시작했고 이후 도구를 OpenAI의 Codex와 언리얼 엔진 5로 넓혔다. 12월 13일 방송의 트위치 최고 동시 시청자는 8만 1,540명이었다. 본인 설명으로는 코딩 지식도, 직접 쓴 코드도 없다.</p>
+<p>방송의 재미는 AI 에이전트에게 고함치는 장면에 있다. 여기서 &#x27;레이지 프롬프팅&#x27;이라는 말이 퍼졌다.</p>
+<p>그런데 작업 순서를 뜯어보면 다른 게 보인다. 데이터캠프의 분석에 따르면 xQc는 음성으로 생각을 쏟아내고, 결과를 본 뒤 거의 모든 반응과 결정을 다시 말해준다. 지도는 스케치해 보여줬다. 구르기 동작은 직접 몸으로 시연해 영상으로 넘겼다. Claude에서 Codex로 갈아탈 때는 Claude에게 인수인계 문서를 쓰게 했다. 고함을 걷어내면 목표, 참고 자료, 수정 지시가 남는다. 정돈이 안 됐을 뿐 정보량은 많은 프롬프트다.</p>
+<h2>말투 실험의 결과는 모델마다 엇갈린다</h2>
+<p>무례한 말투가 유리하다는 근거는 실제로 있다. 펜실베이니아주립대 연구진은 2025년 10월 객관식 50문항을 다섯 가지 말투로 바꿔 ChatGPT-4o에 풀게 했다. 정답률은 &#x27;매우 공손&#x27;에서 80.8%, &#x27;매우 무례&#x27;에서 84.8%였다.</p>
+<p>4%포인트 차이를 일반 법칙으로 읽기는 어렵다.</p>
+<p>같은 연구진이 2026년 5월 모델 4종과 더 많은 문항으로 후속 연구를 내놨는데, 말투의 영향은 모델에 따라 크게 달랐다. 어떤 모델은 조금만 움직였고 어떤 모델은 정답률이 크게 출렁였다. 와튼스쿨 연구진의 2025년 보고서는 더 직접적이다. 모델 5종에 협박과 팁 약속을 넣어 어려운 시험 문제를 풀게 했지만 전체 성적은 의미 있게 오르지 않았다. 개별 문항의 정답률은 최대 36%포인트까지 올랐다. 비슷한 폭으로 떨어진 문항도 있었다. 어느 문항이 어느 쪽으로 움직일지 미리 알 방법은 찾지 못했다. 연구진의 권고는 단순했다. 명확한 지시를 쓰라는 것이다.</p>
+<p>세 연구 모두 시험 문제를 썼다. 며칠씩 이어지는 게임 개발에서 호통이 통하는지를 잰 실험은 아니다.</p>
+<p>써본 사람들의 반응도 갈린다. 화를 내니 그제야 제대로 고치더라는 체감이 있는가 하면, 거친 말을 쏟을수록 대화가 꼬여 손해만 봤다는 경험담도 있다. 한번 어긋난 대화는 설득하지 말고 새 창에서 필요한 자료만 챙겨 다시 시작하는 편이 낫다는 조언도 나온다.</p>
+<h2>공식 가이드는 강조를 줄이고 완료 조건을 적으라고 한다</h2>
+<p>&quot;그냥 해달라고 해도 된다&quot;는 체감은 공식 문서와도 통한다. OpenAI의 Codex 모범 사례 문서는 프롬프트가 완벽하지 않아도 쓸모 있는 결과가 나온다고 인정한다. 다만 코드베이스가 크거나 중요한 작업일수록 명확한 지시가 안정성을 높인다며 네 가지를 넣으라고 권한다.</p>
+<ul><li><strong>목표</strong>: 무엇을 바꾸거나 만들 것인가</li><li><strong>맥락</strong>: 어떤 파일, 문서, 예시, 오류가 관련 있는가</li><li><strong>제약</strong>: 지켜야 할 구조, 규칙, 안전 요건은 무엇인가</li><li><strong>완료 조건</strong>: 무엇이 참이어야 끝난 것인가</li></ul>
+<p>로그인 버그를 예로 들어보자. &quot;로그인 또 안 되잖아, 똑바로 고쳐&quot;에는 목표만 있다. 같은 짜증을 내더라도 이렇게 바꾸면 네 칸이 찬다.</p>
+<p>&gt; 로그인 버튼을 누르면 첫 화면으로 되돌아간다. 인증 폴더와 첨부한 오류 로그를 봐라. 데이터베이스 구조는 건드리지 마라. 로그인 후 대시보드가 뜨고 기존 테스트가 통과하면 끝이다.</p>
+<p>강한 말투가 역효과를 내는 경우도 문서에 나온다. Anthropic은 Opus 4.5와 4.6을 두고, 도구를 쓰라고 &quot;CRITICAL&quot;, &quot;MUST&quot;로 몰아붙이던 옛 프롬프트가 도구를 지나치게 호출하게 만들 수 있다고 설명한다. 해법은 평범한 문장으로 낮춰 쓰는 것이다.</p>
+<p>Opus 5 가이드는 한 발 더 나간다. 모델이 스스로 검증하니 &quot;답을 다시 확인하라&quot;는 지시는 빼라고 한다. 품질은 그대로인데 토큰만 더 든다는 이유다. 실수하지 말라고 거듭 다그치는 습관도 모델에 따라서는 비용만 늘릴 수 있다.</p>
+<h2>농담으로 나온 xqc-mode도 요구사항은 그대로 남긴다</h2>
+<p>xQc의 말투를 흉내 낸 비공식 도구도 여럿 나왔다. GitHub의 rhsiun/xqc-mode는 평범한 요청을 xQc식 말투로 바꿔 실행하는 플러그인이다. Claude Code와 Codex 등을 지원한다. Node 18 이상이면 설치하지 않고도 시험해볼 수 있다.</p>
+<p><code>npx xqc-mode -l rage &quot;fix the login bug&quot;</code></p>
+<p>흥미로운 건 내부 규칙이다. 원래 요청에 담긴 사실은 모두 지키고 새 요구사항은 더하지 않는다. 에이전트 수에는 상한을 둔다. 실제 작업도 과장된 문장이 아니라 그 말을 풀어낸 깔끔한 명세를 따라간다. 반대로 <code>/xqc-mode:unxqc</code> 명령은 xQc식 횡설수설을 명세로 되돌린다.</p>
+<p>또 다른 모음인 wxshen-dev/xqc-skills도 비슷하다. <code>make-no-mistakes</code>는 결과물을 처음 요청과 대조하고, 어떤 점검을 했는지 보고한다. <code>rageprompt</code>는 두서없는 푸념을 작업 가능한 명세로 바꾼다.</p>
+<p>호통을 흉내 낸 도구들이 정작 공들인 부분은 명세와 검증이었다.</p>
+<h2>물량 공세에는 청구서가 따라온다</h2>
+<p>개인 개발자나 소규모 팀이 xQc의 방식을 그대로 옮기기 어려운 이유는 말투보다 비용이다. 넷인플루언서가 인용한 집계에 따르면 12월 11일 시작한 방송이 끝났을 때 Claude 추가 사용료는 8,215달러를 넘었다. OpenAI의 Codex 책임자는 에이전트 128개를 동시에 돌리는 방법을 알려주면서 사용량이 바닥날 것이라고 경고했다.</p>
+<p>결과도 아직 미완성이다. 12월 16일 보도 시점까지 게임은 완성되지 않았다. 기즈모도에 따르면 언리얼 엔진으로 만들던 스노보드 게임은 결과가 나빠 통째로 지웠다. xQc 스스로도 쓸모없는 프롬프트에 돈을 너무 썼다고 인정했다.</p>
+<p>예산이 빠듯하다면 에이전트 하나로 시작하는 편이 낫다. 서로 겹치지 않는 일이 생길 때 하나씩 늘리면 된다. 잘못된 지시를 스무 개의 에이전트에 뿌리면 수습할 일도 스무 갈래가 된다.</p>
+<h2>강의 무용론은 절반만 맞다</h2>
+<p>방에서는 앞으로 프롬프트 강의에 돈을 쓰는 건 현명하지 못하다는 냉소도 나왔다. 채용 데이터는 이 말을 일부 뒷받침한다. 워크데이가 약 550개 기업의 채용 정보를 분석해 보니 단순 프롬프트 작성 같은 기초 AI 역량의 수요는 2026년 1월 정점을 찍은 뒤 25% 줄었다. 반면 AI 도구 제작과 업무 자동화 같은 실무 역량 수요는 2025년 9월부터 2026년 7월까지 51% 늘었다.</p>
+<p>값이 떨어진 건 주문처럼 외우는 문구다. &quot;너는 세계 최고의 전문가다&quot;를 가르치는 강의라면 건너뛰어도 아쉬울 게 없다.</p>
+<p>사람에게 일을 시키듯 해야 한다는 방의 농담은 오히려 정확한 구석이 있다. 좋은 상사는 목소리가 큰 사람이 아니라 무엇이 끝난 상태인지 말해주는 사람이다. AI를 갈구고 싶다면 갈궈도 된다. 다만 그 호통에서 욕을 지웠을 때 완료 조건이 한 줄이라도 남는가?</p></div>
+<aside class="joinbox"><b>이런 얘기가 매일 오가는 방이 있어요</b><p>클로드 코드 쓰는 사람들이 모여 질문하고 답하는 오픈채팅 — 이 글도 거기서 나온 대화예요.</p><a class="join" href="https://open.kakao.com/o/g7t4M0Fi" target="_blank" rel="noopener" onclick="try{gtag('event','openchat_join_click',{page:location.pathname,placement:'page-end'})}catch(e){}">클코단 참여하기 &rarr;</a></aside>
+<div class="chips"><span class="chip">프롬프트 엔지니어링</span><span class="chip">레이지 프롬프팅</span><span class="chip">xQc</span><span class="chip">바이브 코딩</span><span class="chip">AI 에이전트</span><span class="chip">프롬프트 작성법</span><span class="chip">xqc-mode</span></div>
+<section class="refs"><h2>참고 링크</h2><ul><li><a href="https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/" rel="nofollow noopener">https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream</a></li><li><a href="https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions" rel="nofollow noopener">https://www.datacamp.com/blog/lessons-from-xqc-vibe-coding-sessions</a></li><li><a href="https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-help-he-should-probably-relax-2000852426" rel="nofollow noopener">https://gizmodo.com/streamer-xqc-is-rage-prompting-a-video-game-with-openais-hel</a></li><li><a href="https://arxiv.org/abs/2510.04950" rel="nofollow noopener">https://arxiv.org/abs/2510.04950</a></li><li><a href="https://arxiv.org/abs/2605.29027" rel="nofollow noopener">https://arxiv.org/abs/2605.29027</a></li><li><a href="https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/" rel="nofollow noopener">https://gail.wharton.upenn.edu/research-and-insights/techreport-threaten-or-tip/</a></li><li><a href="https://learn.chatgpt.com/guides/best-practices" rel="nofollow noopener">https://learn.chatgpt.com/guides/best-practices</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="nofollow noopener">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-</a></li></ul></section>
+<h2 class="secttl">자주 묻는 질문</h2><div class="details"><article class="dcard"><div class="t">Q</div><h2>AI에게 화를 내거나 협박하면 답변이 더 좋아지나?</h2><p class="sum">일관된 효과는 확인되지 않았다. 펜실베이니아주립대 실험에서는 무례한 말투의 정답률이 4%포인트 높았지만, 후속 연구에서는 모델마다 차이가 컸다. 와튼스쿨 연구에서는 협박과 팁 약속 모두 전체 성적을 의미 있게 올리지 못했다.</p></article><article class="dcard"><div class="t">Q</div><h2>레이지 프롬프팅이란 무엇인가?</h2><p class="sum">정돈된 지시문 대신 AI 에이전트에게 고함치듯 명령을 쏟아내는 방식을 말한다. 스트리머 xQc가 2026년 12월 AI로 게임을 만드는 방송을 하면서 널리 알려졌다. 데이터캠프는 이 방식에서 목소리 크기보다 계속 제공되는 맥락과 피드백에 주목했다.</p></article><article class="dcard"><div class="t">Q</div><h2>프롬프트 엔지니어링은 이제 배울 필요가 없나?</h2><p class="sum">외워 쓰는 문구의 가치는 낮아졌지만 목표, 맥락, 제약, 완료 조건을 전달하는 능력은 여전히 필요하다. 워크데이 조사에서 기초 AI 역량 수요는 2026년 1월 정점 이후 25% 줄었다. 반면 AI 도구 제작과 자동화 역량 수요는 2025년 9월부터 2026년 7월까지 51% 늘었다.</p></article><article class="dcard"><div class="t">Q</div><h2>코딩 에이전트 프롬프트에는 무엇을 넣어야 하나?</h2><p class="sum">OpenAI의 Codex 모범 사례는 목표, 맥락, 제약, 완료 조건 네 가지를 권한다. 관련 파일과 오류를 알려주고, 건드리면 안 되는 범위와 통과해야 할 테스트를 적으면 된다.</p></article></div>
+<h2 class="secttl">같은 주제 더 보기</h2><section class="dategroup"><article class="entry"><div class="slot">→</div><div><h3><a href="opus-5-claude-code-limits.html">오퍼스5 전환 후 클로드코드가 둔해졌다는 체감, 원인 뜯어보기</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="openchat-bot-prompt-injection-defense.html">오픈채팅 챗봇 노린 프롬프트 인젝션, 3진아웃 블랙리스트로 막다</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="gpt-luna-terra-price-cut.html">GPT-5.6 루나 API값 80% 인하, 하이쿠·딥시크와 비교해보니</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="kimi-glm-hermes-open-models.html">중국산 오픈소스 LLM 열풍, Kimi K3와 GLM-5.2 실전 성능 비교</a></h3></div></article><article class="entry"><div class="slot">→</div><div><h3><a href="opus-vs-fable-claude-code.html">클로드 코드 오푸스5 vs 페이블5, 코딩엔 뭐가 나을까</a></h3></div></article></section>
+<footer><span>원 아카이브: <a href="../../s/2026-12-30-1432-s.html">2026-12-30 12-30 13:28~14:30</a></span><span><a href="../">&larr; 매거진</a> · <a href="../../">아카이브</a></span></footer>
+</div>
+</body>
+</html>
